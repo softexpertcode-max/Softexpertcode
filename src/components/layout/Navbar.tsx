@@ -70,7 +70,7 @@ export function Navbar() {
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
           <LogoSVG size={36} />
           <span style={{ fontWeight: 800, fontSize: '17px', color: 'white', letterSpacing: '-0.3px' }}>
-            SOFT<span style={{ color: '#00D4FF' }}>EXPERT</span>CODE
+            SOFT<span style={{ color: var(--cyan) }}>EXPERT</span>CODE
           </span>
         </Link>
 
@@ -93,7 +93,7 @@ export function Navbar() {
                       background: 'transparent',
                       border: 'none',
                       cursor: 'pointer',
-                      color: isActive(link.href) ? '#3B5BFF' : 'rgba(255,255,255,0.85)',
+                      color: isActive(link.href) ? 'var(--primary)' : 'rgba(255,255,255,0.85)',
                       fontWeight: isActive(link.href) ? 600 : 500,
                       fontSize: '14px',
                       transition: 'color 0.2s ease',
@@ -126,7 +126,7 @@ export function Navbar() {
                           style={{
                             display: 'block',
                             padding: '10px 16px',
-                            color: isActive(sub.href) ? '#3B5BFF' : 'rgba(255,255,255,0.8)',
+                            color: isActive(sub.href) ? 'var(--primary)' : 'rgba(255,255,255,0.8)',
                             textDecoration: 'none',
                             borderRadius: '10px',
                             fontSize: '14px',
@@ -151,7 +151,7 @@ export function Navbar() {
                     padding: '8px 14px',
                     borderRadius: '8px',
                     textDecoration: 'none',
-                    color: isActive(link.href) ? '#3B5BFF' : 'rgba(255,255,255,0.85)',
+                    color: isActive(link.href) ? 'var(--primary)' : 'rgba(255,255,255,0.85)',
                     fontWeight: isActive(link.href) ? 600 : 500,
                     fontSize: '14px',
                     transition: 'color 0.2s ease',
@@ -195,7 +195,7 @@ export function Navbar() {
           <Link href="/contact" style={{
             padding: '10px 22px',
             borderRadius: '50px',
-            background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)',
+            background: 'linear-gradient(135deg, var(--primary), var(--cyan))',
             color: 'white',
             textDecoration: 'none',
             fontWeight: 600,
@@ -243,7 +243,7 @@ export function Navbar() {
                 style={{
                   display: 'block',
                   padding: '12px 16px',
-                  color: isActive(link.href) ? '#3B5BFF' : 'rgba(255,255,255,0.85)',
+                  color: isActive(link.href) ? 'var(--primary)' : 'rgba(255,255,255,0.85)',
                   textDecoration: 'none',
                   fontWeight: isActive(link.href) ? 600 : 500,
                   fontSize: '15px',

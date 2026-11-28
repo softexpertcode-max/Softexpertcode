@@ -34,14 +34,14 @@ export function Footer() {
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
           <div>
             <h2 style={{ fontSize: '32px', fontWeight: 800, color: 'white', marginBottom: '8px' }}>
-              Ready to Build Something <span style={{ background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Amazing?</span>
+              Ready to Build Something <span style={{ background: 'linear-gradient(135deg, var(--primary), var(--cyan))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Amazing?</span>
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '16px' }}>Let's turn your vision into a world-class digital product.</p>
           </div>
           <Link href="/contact" style={{
             padding: '14px 32px',
             borderRadius: '50px',
-            background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)',
+            background: 'linear-gradient(135deg, var(--primary), var(--cyan))',
             color: 'white',
             textDecoration: 'none',
             fontWeight: 700,
@@ -84,7 +84,7 @@ export function Footer() {
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   color: 'rgba(255,255,255,0.6)', textDecoration: 'none', transition: 'all 0.2s ease',
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(59,91,255,0.2)'; (e.currentTarget as HTMLElement).style.color = '#3B5BFF'; }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(59,91,255,0.2)'; (e.currentTarget as HTMLElement).style.color = 'var(--primary)'; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.6)'; }}
                 >
                   <Icon size={15} />
@@ -141,7 +141,7 @@ export function Footer() {
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#00D4FF'; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)'; }}
                 >
-                  <Icon size={14} style={{ color: '#3B5BFF', flexShrink: 0 }} />
+                  <Icon size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                   {text}
                 </a>
               ))}
