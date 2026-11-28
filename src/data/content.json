@@ -1,0 +1,226 @@
+{
+  "company": {
+    "name": "SoftExpertCode",
+    "tagline": "Building Tomorrow's Digital Solutions Today",
+    "description": "We are a premier software house delivering cutting-edge web development, AI automation, SQA, and digital marketing solutions. Our expert team transforms your vision into powerful digital experiences.",
+    "email": "info@softexpertcode.com",
+    "phone1": "+92 315 4863847",
+    "phone2": "+92 311 0105360",
+    "whatsapp1": "923154863847",
+    "whatsapp2": "923110105360",
+    "address": "Pakistan",
+    "founded": "2023",
+    "clients": "50+",
+    "projects": "100+",
+    "teamSize": "15+"
+  },
+  "services": [
+    {
+      "id": "web-development",
+      "icon": "Code2",
+      "title": "Web Development",
+      "shortDesc": "Custom, scalable web applications built with modern technologies like Next.js, React, and Node.js.",
+      "description": "We build high-performance, scalable web applications tailored to your business needs. From simple landing pages to complex enterprise platforms, our developers craft pixel-perfect solutions.",
+      "features": [
+        "Next.js / React Applications",
+        "Full-Stack Development",
+        "E-Commerce Solutions",
+        "API Development & Integration",
+        "Progressive Web Apps (PWA)",
+        "Performance Optimization",
+        "Database Design & Management",
+        "Cloud Deployment (AWS, Vercel, GCP)"
+      ],
+      "technologies": ["Next.js", "React", "Node.js", "TypeScript", "MongoDB", "PostgreSQL", "AWS", "Vercel"],
+      "deliveryTime": "4-12 weeks",
+      "startingPrice": "$500",
+      "color": "#3B5BFF"
+    },
+    {
+      "id": "sqa",
+      "icon": "ShieldCheck",
+      "title": "Software Quality Assurance",
+      "shortDesc": "Comprehensive testing strategies ensuring your software is bug-free, secure, and performant.",
+      "description": "Our SQA team implements rigorous testing methodologies to ensure your software meets the highest quality standards before it reaches your users.",
+      "features": [
+        "Manual & Automated Testing",
+        "Performance Testing",
+        "Security Testing & Penetration",
+        "API Testing",
+        "Mobile App Testing",
+        "Regression Testing",
+        "Load & Stress Testing",
+        "Test Documentation & Reports"
+      ],
+      "technologies": ["Selenium", "Cypress", "Jest", "Postman", "JMeter", "JIRA", "TestRail"],
+      "deliveryTime": "2-6 weeks",
+      "startingPrice": "$300",
+      "color": "#00D4FF"
+    },
+    {
+      "id": "ai-automation",
+      "icon": "Bot",
+      "title": "AI Automation",
+      "shortDesc": "Harness the power of artificial intelligence to automate workflows and boost productivity.",
+      "description": "We integrate cutting-edge AI solutions into your business workflows, from intelligent chatbots to machine learning models that make smarter decisions.",
+      "features": [
+        "AI Chatbots & Virtual Assistants",
+        "Machine Learning Models",
+        "Natural Language Processing",
+        "Computer Vision Solutions",
+        "Process Automation (RPA)",
+        "Data Analytics & Insights",
+        "AI-Powered Recommendations",
+        "Custom GPT Integrations"
+      ],
+      "technologies": ["OpenAI", "LangChain", "Python", "TensorFlow", "Hugging Face", "Make.com", "Zapier"],
+      "deliveryTime": "3-8 weeks",
+      "startingPrice": "$800",
+      "color": "#FFB347"
+    },
+    {
+      "id": "digital-marketing",
+      "icon": "TrendingUp",
+      "title": "Digital Marketing",
+      "shortDesc": "Data-driven marketing strategies that increase your online visibility and drive real results.",
+      "description": "Our digital marketing experts craft targeted campaigns that connect your brand with the right audience at the right time, maximizing ROI and brand growth.",
+      "features": [
+        "Search Engine Optimization (SEO)",
+        "Pay-Per-Click (PPC) Advertising",
+        "Content Marketing Strategy",
+        "Email Marketing Campaigns",
+        "Conversion Rate Optimization",
+        "Analytics & Reporting",
+        "Brand Strategy & Identity",
+        "Competitor Analysis"
+      ],
+      "technologies": ["Google Ads", "Meta Ads", "SEMrush", "Ahrefs", "Google Analytics", "Mailchimp"],
+      "deliveryTime": "Ongoing Monthly",
+      "startingPrice": "$400/mo",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "social-media",
+      "icon": "Share2",
+      "title": "Social Media Management",
+      "shortDesc": "Professional social media presence management to grow your brand and engage your audience.",
+      "description": "We manage your social media channels with strategic content, consistent posting, and community engagement to build a loyal following and drive business growth.",
+      "features": [
+        "Content Creation & Design",
+        "Platform Management (IG, FB, TikTok, LinkedIn)",
+        "Community Management",
+        "Influencer Collaboration",
+        "Paid Social Campaigns",
+        "Analytics & Growth Reports",
+        "Reels & Short-Form Video",
+        "Brand Voice Development"
+      ],
+      "technologies": ["Meta Business Suite", "Canva", "Hootsuite", "Buffer", "Later", "Adobe Creative"],
+      "deliveryTime": "Ongoing Monthly",
+      "startingPrice": "$300/mo",
+      "color": "#EC4899"
+    },
+    {
+      "id": "digital-growth",
+      "icon": "Rocket",
+      "title": "Digital Growth",
+      "shortDesc": "Comprehensive growth strategies combining SEO, CRO, and data analytics for exponential scaling.",
+      "description": "Our holistic digital growth service combines multiple disciplines to create a sustainable, scalable growth engine for your business in the digital landscape.",
+      "features": [
+        "Growth Strategy Planning",
+        "Funnel Optimization",
+        "A/B Testing & Experimentation",
+        "User Experience Optimization",
+        "Data-Driven Decision Making",
+        "Retention Strategy",
+        "Referral Program Setup",
+        "Scaling & Automation"
+      ],
+      "technologies": ["Google Analytics", "Hotjar", "Mixpanel", "HubSpot", "Segment", "Optimizely"],
+      "deliveryTime": "3-6 months",
+      "startingPrice": "$600/mo",
+      "color": "#10B981"
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Discovery & Strategy",
+      "description": "We begin with deep discovery sessions to understand your business goals, target audience, and technical requirements. We analyze your competitors and market to craft a winning strategy.",
+      "icon": "Search"
+    },
+    {
+      "step": "02",
+      "title": "Design & Prototype",
+      "description": "Our designers create stunning wireframes and interactive prototypes that visualize the final product. We iterate based on your feedback until every detail is perfect.",
+      "icon": "Palette"
+    },
+    {
+      "step": "03",
+      "title": "Development",
+      "description": "Our engineers bring the design to life with clean, scalable code. We follow agile methodology with regular sprints and updates to keep you in the loop.",
+      "icon": "Code2"
+    },
+    {
+      "step": "04",
+      "title": "Testing & QA",
+      "description": "Rigorous testing across devices, browsers, and use cases ensures your product is flawless. We test for performance, security, and user experience.",
+      "icon": "ShieldCheck"
+    },
+    {
+      "step": "05",
+      "title": "Launch & Deploy",
+      "description": "We handle everything from server setup to domain configuration, ensuring a smooth, zero-downtime launch of your product to the world.",
+      "icon": "Rocket"
+    },
+    {
+      "step": "06",
+      "title": "Support & Growth",
+      "description": "Post-launch, we provide ongoing support, monitor performance, and continuously optimize your product to ensure long-term success and growth.",
+      "icon": "HeartHandshake"
+    }
+  ],
+  "team": [
+    {
+      "name": "Muhammad Murta",
+      "role": "CEO & Founder",
+      "bio": "Visionary leader with expertise in full-stack development and business strategy.",
+      "image": "/team/ceo.jpg"
+    },
+    {
+      "name": "Team Member",
+      "role": "Lead Developer",
+      "bio": "Expert in Next.js, React, and cloud architecture with 5+ years experience.",
+      "image": "/team/dev.jpg"
+    },
+    {
+      "name": "Team Member",
+      "role": "UI/UX Designer",
+      "bio": "Creative designer crafting beautiful, intuitive user experiences.",
+      "image": "/team/designer.jpg"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Ahmed Hassan",
+      "company": "TechStartup PK",
+      "text": "SoftExpertCode delivered an outstanding web application that exceeded our expectations. Their attention to detail and professional approach is unmatched.",
+      "rating": 5,
+      "avatar": "AH"
+    },
+    {
+      "name": "Sara Khan",
+      "company": "E-Commerce Brand",
+      "text": "Our online sales tripled after SoftExpertCode rebuilt our e-commerce platform. The team was responsive, talented, and delivered on time.",
+      "rating": 5,
+      "avatar": "SK"
+    },
+    {
+      "name": "Bilal Ahmed",
+      "company": "Digital Agency",
+      "text": "Their AI automation solutions saved us 20+ hours per week. Incredible work and professional communication throughout the project.",
+      "rating": 5,
+      "avatar": "BA"
+    }
+  ]
+}
