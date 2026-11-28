@@ -70,7 +70,7 @@ export function Navbar() {
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
           <LogoSVG size={36} />
           <span style={{ fontWeight: 800, fontSize: '17px', color: 'white', letterSpacing: '-0.3px' }}>
-            SOFT<span style={{ color: var(--cyan) }}>EXPERT</span>CODE
+            SOFT<span style={{ color: 'var(--cyan)' }}>EXPERT</span>CODE
           </span>
         </Link>
 
