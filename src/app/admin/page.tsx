@@ -235,7 +235,7 @@ export default function AdminPage() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
                   <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--foreground)' }}>Testimonials</h2>
                   <button
-                    onClick={() => setData({ ...data, testimonials: [...data.testimonials, { name: 'Client Name', company: 'Company', text: 'Review text here...', rating: 5, avatar: 'CN' }] })}
+                    onClick={() => setData({ ...data, testimonials: [...data.testimonials, { id: `rev-${Date.now()}`, name: 'Client Name', company: 'Company', text: 'Review text here...', rating: 5, avatar: 'CN', date: 'Just now' }] })}
                     style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.1)', color: '#3B5BFF', border: '1px solid rgba(59,91,255,0.3)', cursor: 'pointer', fontWeight: 600, fontSize: '13px' }}
                   >
                     <Plus size={14} /> Add Testimonial

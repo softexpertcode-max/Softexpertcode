@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin, Github, ArrowUpRight } from 'lucide-react';
+import { LogoSVG } from '@/components/ui/LogoSVG';
 
 const footerLinks = {
   services: [
@@ -63,7 +63,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <Image src="/logo.png" alt="SoftExpertCode" width={36} height={36} style={{ objectFit: 'contain' }} />
+              <LogoSVG size={32} />
               <span style={{ fontWeight: 800, fontSize: '15px', color: 'white' }}>
                 SOFT<span style={{ color: '#00D4FF' }}>EXPERT</span>CODE
               </span>

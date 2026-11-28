@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Moon, Sun, ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { LogoSVG } from '@/components/ui/LogoSVG';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -68,7 +68,7 @@ export function Navbar() {
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Logo */}
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-          <Image src="/logo.png" alt="SoftExpertCode" width={40} height={40} style={{ objectFit: 'contain' }} />
+          <LogoSVG size={36} />
           <span style={{ fontWeight: 800, fontSize: '17px', color: 'white', letterSpacing: '-0.3px' }}>
             SOFT<span style={{ color: '#00D4FF' }}>EXPERT</span>CODE
           </span>

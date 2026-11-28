@@ -1,311 +1,247 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, ChevronDown } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown } from 'lucide-react';
 import contentData from '@/data/content.json';
+import { ReviewsSection } from '@/components/sections/ReviewsSection';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties }>> = {
   Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket,
 };
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
+const stagger = { show: { transition: { staggerChildren: 0.1 } } };
+
 const stats = [
-  { label: 'Projects Delivered', value: '100+', icon: Briefcase },
-  { label: 'Happy Clients', value: '50+', icon: Users },
-  { label: 'Team Experts', value: '15+', icon: Star },
-  { label: 'Years Experience', value: '3+', icon: Rocket },
+  { label: 'Projects Delivered', value: '100+', icon: Briefcase, color: '#3B5BFF' },
+  { label: 'Happy Clients', value: '50+', icon: Users, color: '#00D4FF' },
+  { label: 'Team Experts', value: '15+', icon: Star, color: '#FFB347' },
+  { label: 'Years Active', value: '3+', icon: Rocket, color: '#10B981' },
+];
+
+const whyUs = [
+  "On-time delivery, every single time",
+  "Transparent pricing — koi hidden fees nahi",
+  "Dedicated project manager assigned",
+  "Post-launch support included",
+  "Agile development with weekly updates",
+  "Free consultation & detailed estimation",
+  "Pakistan-based team, global standards",
+  "NDA & IP ownership guaranteed",
 ];
 
 export default function HomePage() {
-  const { services, testimonials } = contentData;
+  const { services } = contentData;
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
     <>
-      {/* HERO SECTION */}
-      <section style={{
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #060b18 0%, #0d1a3a 50%, #0a0f1e 100%)',
-        display: 'flex',
-        alignItems: 'center',
-        position: 'relative',
-        overflow: 'hidden',
-        paddingTop: '100px',
-      }}>
-        {/* Grid pattern */}
-        <div style={{
-          position: 'absolute', inset: 0, opacity: 0.4,
-          backgroundImage: 'linear-gradient(rgba(59,91,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,255,0.08) 1px,transparent 1px)',
-          backgroundSize: '50px 50px',
-        }} />
+      {/* ═══════════════ HERO ═══════════════ */}
+      <section ref={heroRef} className="mesh-bg noise" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '100px', position: 'relative', overflow: 'hidden' }}>
+        {/* Grid */}
+        <div className="grid-bg" style={{ position: 'absolute', inset: 0 }} />
 
-        {/* Glow orbs */}
-        <div style={{ position: 'absolute', top: '20%', left: '10%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(59,91,255,0.15) 0%, transparent 70%)', borderRadius: '50%', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: '20%', right: '10%', width: '350px', height: '350px', background: 'radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%)', borderRadius: '50%', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(59,91,255,0.05) 0%, transparent 70%)', borderRadius: '50%', pointerEvents: 'none' }} />
+        {/* Animated orbs */}
+        <motion.div style={{ position: 'absolute', top: '15%', left: '8%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(59,91,255,0.12) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
+        <motion.div style={{ position: 'absolute', bottom: '15%', right: '5%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(0,212,255,0.09) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
 
-        <div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-          {/* Badge */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 20px', borderRadius: '50px', background: 'rgba(59,91,255,0.1)', border: '1px solid rgba(59,91,255,0.3)', marginBottom: '28px' }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#00D4FF', animation: 'pulse 2s infinite' }} />
-            <span style={{ color: '#00D4FF', fontSize: '13px', fontWeight: 600, letterSpacing: '0.5px' }}>Pakistan&apos;s Premier Software House</span>
-          </div>
+        {/* Floating geometric shapes */}
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '20%', right: '12%', width: '80px', height: '80px', border: '1px solid rgba(59,91,255,0.2)', borderRadius: '20px', opacity: 0.4 }} />
+        <motion.div animate={{ rotate: -360 }} transition={{ duration: 25, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', bottom: '25%', left: '8%', width: '50px', height: '50px', border: '1px solid rgba(0,212,255,0.2)', borderRadius: '12px', opacity: 0.3 }} />
+        <motion.div className="float" style={{ position: 'absolute', top: '40%', right: '6%', width: '14px', height: '14px', background: '#FFB347', borderRadius: '50%', opacity: 0.6 }} />
+        <motion.div className="float" style={{ position: 'absolute', top: '65%', left: '6%', width: '10px', height: '10px', background: '#3B5BFF', borderRadius: '50%', opacity: 0.5, animationDelay: '1.5s' }} />
 
-          <h1 style={{
-            fontSize: 'clamp(40px, 7vw, 80px)',
-            fontWeight: 900,
-            color: 'white',
-            lineHeight: '1.1',
-            marginBottom: '24px',
-            letterSpacing: '-2px',
-          }}>
-            Building Tomorrow&apos;s<br />
-            <span style={{
-              background: 'linear-gradient(135deg, #3B5BFF 0%, #00D4FF 50%, #FFB347 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>Digital Solutions</span>
-            <br />Today
-          </h1>
+        <motion.div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center', y: heroY, opacity: heroOpacity }}>
+          <motion.div variants={stagger} initial="hidden" animate="show">
+            {/* Badge */}
+            <motion.div variants={fadeUp} style={{ marginBottom: '28px' }}>
+              <span className="badge badge-blue">
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#00D4FF', animation: 'wa-pulse 2s infinite' }} />
+                Pakistan&apos;s Premier Software House
+              </span>
+            </motion.div>
 
-          <p style={{ fontSize: 'clamp(16px, 2vw, 20px)', color: 'rgba(255,255,255,0.65)', maxWidth: '620px', margin: '0 auto 40px', lineHeight: '1.7' }}>
-            We craft cutting-edge web applications, AI-powered systems, and digital marketing strategies that drive real business growth.
-          </p>
+            {/* Headline */}
+            <motion.h1 variants={fadeUp} style={{ fontSize: 'clamp(42px, 8vw, 88px)', fontWeight: 900, color: 'white', lineHeight: '1.05', letterSpacing: '-3px', marginBottom: '24px' }}>
+              We Build Digital<br />
+              <span className="gradient-text">Products That</span><br />
+              Actually Work
+            </motion.h1>
 
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{
-              padding: '16px 36px',
-              borderRadius: '50px',
-              background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)',
-              color: 'white',
-              textDecoration: 'none',
-              fontWeight: 700,
-              fontSize: '16px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              transition: 'all 0.3s ease',
-              boxShadow: '0 8px 30px rgba(59,91,255,0.4)',
-            }}>
-              Start Your Project <ArrowRight size={18} />
-            </Link>
-            <Link href="/services" style={{
-              padding: '16px 36px',
-              borderRadius: '50px',
-              background: 'transparent',
-              color: 'white',
-              border: '2px solid rgba(255,255,255,0.2)',
-              textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '16px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              transition: 'all 0.3s ease',
-            }}>
-              View Services
-            </Link>
-          </div>
+            {/* Subheadline */}
+            <motion.p variants={fadeUp} style={{ fontSize: 'clamp(16px, 2.5vw, 20px)', color: 'rgba(255,255,255,0.6)', maxWidth: '580px', margin: '0 auto 44px', lineHeight: '1.7' }}>
+              Web development, AI automation, SQA testing & digital marketing — built by people who care about your results, not just your invoice.
+            </motion.p>
 
-          {/* Stats */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '24px', maxWidth: '700px', margin: '64px auto 0' }}>
-            {stats.map(({ label, value, icon: Icon }) => (
-              <div key={label} style={{ textAlign: 'center', padding: '20px', borderRadius: '16px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <Icon size={20} color="#3B5BFF" style={{ marginBottom: '8px' }} />
-                <div style={{ fontSize: '28px', fontWeight: 800, color: 'white', marginBottom: '4px' }}>{value}</div>
-                <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', fontWeight: 500 }}>{label}</div>
-              </div>
-            ))}
-          </div>
+            {/* CTAs */}
+            <motion.div variants={fadeUp} style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '72px' }}>
+              <Link href="/contact" className="btn-primary">
+                Start a Project <ArrowRight size={18} />
+              </Link>
+              <Link href="/services" className="btn-ghost">
+                Our Services
+              </Link>
+            </motion.div>
 
-          {/* Scroll indicator */}
-          <div style={{ marginTop: '48px', display: 'flex', justifyContent: 'center' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.3)', fontSize: '12px', animation: 'float 2s ease-in-out infinite' }}>
-              <span>Scroll to explore</span>
-              <ChevronDown size={18} />
-            </div>
-          </div>
-        </div>
+            {/* Stats */}
+            <motion.div variants={stagger} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '16px', maxWidth: '640px', margin: '0 auto' }}>
+              {stats.map(({ label, value, icon: Icon, color }) => (
+                <motion.div key={label} variants={fadeUp} style={{ padding: '20px 16px', borderRadius: '16px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', textAlign: 'center' }}>
+                  <Icon size={18} color={color} style={{ marginBottom: '8px' }} />
+                  <div style={{ fontSize: '30px', fontWeight: 900, color: 'white', lineHeight: 1 }}>{value}</div>
+                  <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginTop: '4px', fontWeight: 500 }}>{label}</div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
 
-        <style>{`
-          @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-          @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-        `}</style>
+          {/* Scroll hint */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }} style={{ marginTop: '56px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+            <span style={{ color: 'rgba(255,255,255,0.25)', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase' }}>Scroll</span>
+            <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.4 }}>
+              <ChevronDown size={18} color="rgba(255,255,255,0.25)" />
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </section>
 
-      {/* SERVICES SECTION */}
-      <section style={{ padding: '100px 0', background: 'var(--background, #f8faff)' }}>
+      {/* ═══════════════ SERVICES ═══════════════ */}
+      <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.08)', border: '1px solid rgba(59,91,255,0.15)', marginBottom: '16px' }}>
-              <span style={{ color: '#3B5BFF', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>What We Do</span>
-            </div>
-            <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 800, marginBottom: '16px', color: 'var(--foreground)' }}>
-              Our <span style={{ background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Services</span>
-            </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '17px', maxWidth: '540px', margin: '0 auto' }}>
-              End-to-end digital solutions crafted by experts to accelerate your business growth.
-            </p>
-          </div>
+          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} style={{ textAlign: 'center', marginBottom: '56px' }}>
+            <motion.div variants={fadeUp} style={{ marginBottom: '16px' }}>
+              <span className="badge badge-blue">What We Do</span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} style={{ fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: 900, color: 'var(--fg)', letterSpacing: '-2px', marginBottom: '16px' }}>
+              Services Built for <span className="gradient-text">Real Results</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} style={{ color: 'var(--muted)', fontSize: '17px', maxWidth: '480px', margin: '0 auto' }}>
+              End-to-end digital solutions crafted by experts who understand Pakistani businesses.
+            </motion.p>
+          </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
-            {services.map((service) => {
+          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+            {services.map((service, i) => {
               const Icon = iconMap[service.icon] || Code2;
               return (
-                <Link
-                  key={service.id}
-                  href={`/services/${service.id}`}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <div
-                    className="card-hover"
-                    style={{
-                      padding: '32px',
-                      borderRadius: '20px',
-                      background: 'var(--card-bg, #ffffff)',
-                      border: '1px solid var(--border, #e2e8f0)',
-                      cursor: 'pointer',
-                      position: 'relative',
-                      overflow: 'hidden',
-                      height: '100%',
-                    }}
-                  >
-                    {/* Top accent line */}
-                    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: `linear-gradient(90deg, ${service.color}, transparent)` }} />
+                <motion.div key={service.id} variants={fadeUp} whileHover={{ y: -8, transition: { duration: 0.2 } }}>
+                  <Link href={`/services/${service.id}`} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
+                    <div className="light-card" style={{ overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}>
+                      {/* Visual Header */}
+                      <div style={{ height: '160px', background: service.gradient, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        {/* Dot grid */}
+                        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+                        {/* Glow */}
+                        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 60%)' }} />
+                        {/* Number */}
+                        <span style={{ position: 'absolute', top: '12px', left: '16px', fontSize: '11px', color: 'rgba(255,255,255,0.4)', fontWeight: 700, letterSpacing: '1px' }}>
+                          0{i + 1}
+                        </span>
+                        <motion.div whileHover={{ scale: 1.1, rotate: 5 }} transition={{ type: 'spring', stiffness: 300 }}>
+                          <Icon size={52} color="white" style={{ filter: 'drop-shadow(0 4px 20px rgba(0,0,0,0.3))' }} />
+                        </motion.div>
+                      </div>
 
-                    <div style={{
-                      width: '56px', height: '56px', borderRadius: '16px',
-                      background: `${service.color}18`,
-                      border: `1px solid ${service.color}30`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      marginBottom: '20px',
-                    }}>
-                      <Icon size={26} color={service.color} />
+                      {/* Content */}
+                      <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <h3 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '8px', color: 'var(--fg)' }}>{service.title}</h3>
+                        <p style={{ color: 'var(--muted)', fontSize: '14px', lineHeight: '1.7', marginBottom: '16px', flex: 1 }}>{service.shortDesc}</p>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
+                          {service.technologies.slice(0, 4).map(t => (
+                            <span key={t} className="tag" style={{ background: `${service.color}12`, color: service.color, border: `1px solid ${service.color}25`, fontSize: '11px', padding: '3px 10px', borderRadius: '20px', fontWeight: 600 }}>{t}</span>
+                          ))}
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+                          <div>
+                            <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 500 }}>Starting from</div>
+                            <div style={{ fontSize: '16px', fontWeight: 800, color: service.color }}>{service.startingPrice}</div>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: service.color, fontSize: '13px', fontWeight: 700 }}>
+                            Details <ArrowRight size={14} />
+                          </div>
+                        </div>
+                      </div>
                     </div>
-
-                    <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '10px', color: 'var(--foreground)' }}>{service.title}</h3>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '14px', lineHeight: '1.7', marginBottom: '20px' }}>{service.shortDesc}</p>
-
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                      {service.technologies.slice(0, 4).map((tech) => (
-                        <span key={tech} style={{
-                          padding: '4px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 600,
-                          background: `${service.color}12`, color: service.color, border: `1px solid ${service.color}25`,
-                        }}>{tech}</span>
-                      ))}
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ color: service.color, fontWeight: 700, fontSize: '14px' }}>From {service.startingPrice}</span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: service.color, fontSize: '14px', fontWeight: 600 }}>
-                        Learn more <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
 
-          <div style={{ textAlign: 'center', marginTop: '48px' }}>
-            <Link href="/services" style={{
-              padding: '14px 36px', borderRadius: '50px',
-              background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)',
-              color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '15px',
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              boxShadow: '0 8px 30px rgba(59,91,255,0.3)',
-            }}>
-              Explore All Services <ArrowRight size={16} />
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} style={{ textAlign: 'center', marginTop: '48px' }}>
+            <Link href="/services" className="btn-outline">
+              View All Services <ArrowRight size={16} />
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section style={{ padding: '100px 0', background: '#050a14' }}>
+      {/* ═══════════════ WHY US ═══════════════ */}
+      <section className="section" style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '50px', background: 'rgba(255,179,71,0.1)', border: '1px solid rgba(255,179,71,0.2)', marginBottom: '16px' }}>
-              <Star size={14} color="#FFB347" fill="#FFB347" />
-              <span style={{ color: '#FFB347', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Client Reviews</span>
-            </div>
-            <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 800, color: 'white' }}>
-              What Our <span style={{ background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Clients Say</span>
-            </h2>
-          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '60px', alignItems: 'center' }}>
+            <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <motion.div variants={fadeUp} style={{ marginBottom: '16px' }}>
+                <span className="badge badge-green">Why Choose Us</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 900, color: 'var(--fg)', letterSpacing: '-1.5px', marginBottom: '20px' }}>
+                We&apos;re Different.<br /><span className="gradient-text">Here&apos;s How.</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} style={{ color: 'var(--muted)', fontSize: '16px', lineHeight: '1.8', marginBottom: '32px' }}>
+                We&apos;ve worked with enough clients to know what frustrates them about agencies: missed deadlines, poor communication, inflated invoices. We built SoftExpertCode to be the opposite of that.
+              </motion.p>
+              <motion.div variants={fadeUp}>
+                <Link href="/contact" className="btn-primary" style={{ display: 'inline-flex' }}>
+                  Work With Us <ArrowRight size={16} />
+                </Link>
+              </motion.div>
+            </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-            {testimonials.map((t, i) => (
-              <div key={i} style={{
-                padding: '32px',
-                borderRadius: '20px',
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                position: 'relative',
-              }}>
-                <div style={{ display: 'flex', gap: '4px', marginBottom: '16px' }}>
-                  {Array.from({ length: t.rating }).map((_, j) => (
-                    <Star key={j} size={16} color="#FFB347" fill="#FFB347" />
-                  ))}
-                </div>
-                <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '15px', lineHeight: '1.7', marginBottom: '24px', fontStyle: 'italic' }}>
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{
-                    width: '44px', height: '44px', borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'white', fontWeight: 700, fontSize: '14px',
-                  }}>{t.avatar}</div>
-                  <div>
-                    <div style={{ color: 'white', fontWeight: 600, fontSize: '14px' }}>{t.name}</div>
-                    <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '13px' }}>{t.company}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
+            <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              {whyUs.map((item, i) => (
+                <motion.div key={i} variants={fadeUp} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '14px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--border)' }}>
+                  <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: '1.5', fontWeight: 500 }}>{item}</span>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section style={{
-        padding: '100px 0',
-        background: 'linear-gradient(135deg, #1a2340 0%, #0d1a3a 100%)',
-        textAlign: 'center',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(59,91,255,0.1) 0%, transparent 70%)', borderRadius: '50%' }} />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: 'clamp(32px, 5vw, 60px)', fontWeight: 900, color: 'white', marginBottom: '20px', letterSpacing: '-1px' }}>
-            Let&apos;s Build Something<br />
-            <span style={{ background: 'linear-gradient(135deg, #3B5BFF 0%, #00D4FF 50%, #FFB347 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Extraordinary</span> Together
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '18px', maxWidth: '500px', margin: '0 auto 40px' }}>
-            Ready to transform your digital presence? Let&apos;s start with a free consultation.
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{
-              padding: '16px 40px', borderRadius: '50px',
-              background: 'linear-gradient(135deg, #3B5BFF, #00D4FF)',
-              color: 'white', textDecoration: 'none', fontWeight: 700, fontSize: '16px',
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              boxShadow: '0 8px 30px rgba(59,91,255,0.5)',
-            }}>
+      {/* ═══════════════ REVIEWS ═══════════════ */}
+      <ReviewsSection />
+
+      {/* ═══════════════ CTA ═══════════════ */}
+      <section className="mesh-bg noise" style={{ padding: '100px 0', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '700px', height: '700px', background: 'radial-gradient(circle, rgba(59,91,255,0.12) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)' }} />
+        <motion.div className="container" style={{ position: 'relative', zIndex: 1 }} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.div variants={fadeUp} style={{ marginBottom: '20px' }}>
+            <span className="badge badge-orange">Let&apos;s Talk</span>
+          </motion.div>
+          <motion.h2 variants={fadeUp} style={{ fontSize: 'clamp(36px, 6vw, 72px)', fontWeight: 900, color: 'white', letterSpacing: '-2px', marginBottom: '20px', lineHeight: '1.05' }}>
+            Ready to Build<br /><span className="gradient-text">Something Great?</span>
+          </motion.h2>
+          <motion.p variants={fadeUp} style={{ color: 'rgba(255,255,255,0.55)', fontSize: '18px', maxWidth: '480px', margin: '0 auto 44px', lineHeight: '1.7' }}>
+            Free consultation, no pressure. Tell us about your project and we&apos;ll give you an honest assessment and quote.
+          </motion.p>
+          <motion.div variants={fadeUp} style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/contact" className="btn-primary">
               Get Free Consultation <ArrowRight size={18} />
             </Link>
-            <a href="https://wa.me/923154863847?text=Hi! I want to discuss a project." target="_blank" rel="noopener noreferrer" style={{
-              padding: '16px 40px', borderRadius: '50px',
-              background: 'rgba(37,211,102,0.15)', border: '2px solid rgba(37,211,102,0.3)',
-              color: '#25D366', textDecoration: 'none', fontWeight: 600, fontSize: '16px',
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-            }}>
+            <a href="https://wa.me/923154863847?text=Hi SoftExpertCode! I'd like to discuss a project." target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 32px', borderRadius: '50px', background: 'rgba(37,211,102,0.12)', border: '1.5px solid rgba(37,211,102,0.3)', color: '#25D366', textDecoration: 'none', fontWeight: 700, fontSize: '15px' }}>
               WhatsApp Us
             </a>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
     </>
   );

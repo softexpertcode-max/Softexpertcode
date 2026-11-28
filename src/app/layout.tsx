@@ -6,35 +6,25 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { SplashScreen } from '@/components/ui/SplashScreen';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: {
-    default: 'SoftExpertCode | Professional Software House Pakistan',
-    template: '%s | SoftExpertCode',
-  },
-  description: 'SoftExpertCode is a premier software house in Pakistan offering Web Development, AI Automation, SQA, Digital Marketing, Social Media Management, and Digital Growth services.',
-  keywords: ['software house pakistan', 'web development', 'AI automation', 'SQA testing', 'digital marketing', 'Next.js development', 'softexpertcode'],
+  title: { default: 'SoftExpertCode | Professional Software House Pakistan', template: '%s | SoftExpertCode' },
+  description: 'SoftExpertCode — Pakistan ka premier software house. Web Development, AI Automation, SQA, Digital Marketing, aur Digital Growth services. Expert team, modern tech, real results.',
+  keywords: ['software house pakistan', 'web development pakistan', 'AI automation', 'SQA testing', 'digital marketing pakistan', 'Next.js developer pakistan', 'softexpertcode'],
   authors: [{ name: 'SoftExpertCode' }],
   creator: 'SoftExpertCode',
-  publisher: 'SoftExpertCode',
   metadataBase: new URL('https://softexpertcode.com'),
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://softexpertcode.com',
+    type: 'website', locale: 'en_US', url: 'https://softexpertcode.com',
     title: 'SoftExpertCode | Professional Software House Pakistan',
-    description: 'Premier software house delivering cutting-edge web development, AI automation, SQA, and digital marketing solutions.',
+    description: 'We build digital products that actually work for your business. Web Dev, AI, SQA, Digital Marketing — based in Pakistan.',
     siteName: 'SoftExpertCode',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'SoftExpertCode' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'SoftExpertCode | Professional Software House Pakistan',
-    description: 'Premier software house delivering cutting-edge solutions.',
-    images: ['/og-image.jpg'],
-  },
+  twitter: { card: 'summary_large_image', title: 'SoftExpertCode | Software House Pakistan', description: 'Professional software house based in Pakistan.', images: ['/og-image.jpg'] },
   robots: { index: true, follow: true },
 };
 
@@ -45,8 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/favicon.ico" />
         <meta name="theme-color" content="#3B5BFF" />
       </head>
-      <body className={inter.className}>
+      <body className={inter.variable}>
         <Providers>
+          <SplashScreen />
           <CustomCursor />
           <Navbar />
           <main>{children}</main>

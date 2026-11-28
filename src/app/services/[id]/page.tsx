@@ -1,7 +1,8 @@
 'use client';
 
+import { use } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, Clock, DollarSign } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Clock, Tag } from 'lucide-react';
 import { Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket } from 'lucide-react';
 import contentData from '@/data/content.json';
 import { notFound } from 'next/navigation';
@@ -10,12 +11,13 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; color?: strin
   Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket,
 };
 
-export default function ServiceDetailPage({ params }: { params: { id: string } }) {
-  const service = contentData.services.find((s) => s.id === params.id);
+export default function ServiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const service = contentData.services.find((s) => s.id === id);
   if (!service) return notFound();
 
   const Icon = iconMap[service.icon] || Code2;
-  const serviceIndex = contentData.services.findIndex((s) => s.id === params.id);
+  const serviceIndex = contentData.services.findIndex((s) => s.id === id);
   const nextService = contentData.services[(serviceIndex + 1) % contentData.services.length];
   const prevService = contentData.services[(serviceIndex - 1 + contentData.services.length) % contentData.services.length];
 
@@ -29,7 +31,7 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
             <ArrowLeft size={16} /> Back to Services
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '24px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '24px', flexWrap: 'wrap' }}>
             <div style={{ width: '72px', height: '72px', borderRadius: '20px', background: `${service.color}18`, border: `2px solid ${service.color}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Icon size={34} color={service.color} />
             </div>
@@ -37,7 +39,7 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
               <div style={{ display: 'inline-flex', padding: '4px 12px', borderRadius: '50px', background: `${service.color}18`, border: `1px solid ${service.color}30`, marginBottom: '8px' }}>
                 <span style={{ color: service.color, fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Service</span>
               </div>
-              <h1 style={{ fontSize: 'clamp(32px, 5vw, 60px)', fontWeight: 900, color: 'white', letterSpacing: '-1.5px', lineHeight: 1.1 }}>{service.title}</h1>
+              <h1 style={{ fontSize: 'clamp(28px, 5vw, 56px)', fontWeight: 900, color: 'white', letterSpacing: '-1.5px', lineHeight: 1.1 }}>{service.title}</h1>
             </div>
           </div>
 
@@ -46,7 +48,7 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
               <Clock size={16} color={service.color} /> {service.deliveryTime}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.6)', fontSize: '14px' }}>
-              <DollarSign size={16} color={service.color} /> Starting from {service.startingPrice}
+              <Tag size={16} color={service.color} /> Starting from {service.startingPrice}
             </div>
           </div>
         </div>
