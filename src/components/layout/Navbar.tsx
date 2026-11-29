@@ -4,42 +4,36 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { useTheme } from 'next-themes';
-import { LogoSVG } from '@/components/ui/LogoSVG';
-import { ChevronDown, Sun, Moon, X, Menu } from 'lucide-react';
+import { ChevronDown, X, Menu, Code2, Info, Cog, GitBranch, Mail } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
+  { label: 'Home',       href: '/',        emoji: '🏠' },
+  { label: 'About Us',   href: '/about',   emoji: '👥' },
   {
-    label: 'Services',
-    href: '/services',
+    label: 'Services',   href: '/services', emoji: '⚙️',
     submenu: [
-      { label: 'Web Development', href: '/services/web-development' },
-      { label: 'SQA', href: '/services/sqa' },
-      { label: 'AI Automation', href: '/services/ai-automation' },
-      { label: 'Digital Marketing', href: '/services/digital-marketing' },
-      { label: 'Social Media Management', href: '/services/social-media' },
-      { label: 'Digital Growth', href: '/services/digital-growth' },
+      { label: 'Web Development',        href: '/services/web-development' },
+      { label: 'SQA Testing',            href: '/services/sqa' },
+      { label: 'AI Automation',          href: '/services/ai-automation' },
+      { label: 'Digital Marketing',      href: '/services/digital-marketing' },
+      { label: 'Social Media',           href: '/services/social-media' },
+      { label: 'Digital Growth',         href: '/services/digital-growth' },
     ],
   },
-  { label: 'Our Process', href: '/process' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Our Process', href: '/process', emoji: '🔄' },
+  { label: 'Contact',     href: '/contact', emoji: '✉️' },
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const [openSubmenu, setOpenSubmenu]   = useState<string | null>(null);
+  const [isScrolled, setIsScrolled]     = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    setMounted(true);
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -47,36 +41,48 @@ export function Navbar() {
     setOpenSubmenu(null);
   }, [pathname]);
 
-  const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href));
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
-    <nav
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 500,
-        transition: 'all 0.3s ease',
-        background: isScrolled
-          ? 'rgba(10, 15, 30, 0.95)'
-          : 'transparent',
-        backdropFilter: isScrolled ? 'blur(20px)' : 'none',
-        borderBottom: isScrolled ? '1px solid rgba(255,255,255,0.08)' : 'none',
-        padding: isScrolled ? '12px 0' : '20px 0',
-      }}
-    >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Logo */}
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-          <Image src="/logo.png" alt="SoftExpertCode logo" width={36} height={36} className="logo-svg" />
-          <span className="logo-text">
-            SOFT<span style={{ color: 'var(--cyan)' }}>EXPERT</span> CODE
-          </span>
+    <nav style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 500,
+      background: '#ffffff',
+      borderBottom: '1px solid #e5e9f0',
+      boxShadow: isScrolled ? '0 2px 20px rgba(0,0,0,0.08)' : '0 1px 4px rgba(0,0,0,0.05)',
+      transition: 'box-shadow 0.3s ease',
+    }}>
+      <div style={{
+        maxWidth: '1280px', margin: '0 auto',
+        padding: '0 24px', height: '68px',
+        display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', gap: '16px',
+      }}>
+
+        {/* ── LOGO ── */}
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', flexShrink: 0 }}>
+          <div style={{
+            width: '44px', height: '44px',
+            borderRadius: '12px',
+            background: 'linear-gradient(135deg, #1a3bff 0%, #0ea5e9 100%)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            overflow: 'hidden',
+            boxShadow: '0 4px 12px rgba(59,91,255,0.3)',
+          }}>
+            <Image src="/logo.png" alt="SoftExpertCode" width={32} height={32} style={{ objectFit: 'contain' }} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
+            <span style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.3px' }}>
+              SoftExpertCode
+            </span>
+            <span style={{ fontSize: '10px', color: '#3b5bfc', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+              Software Solutions
+            </span>
+          </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }} className="desktop-nav">
+        {/* ── DESKTOP NAV ── */}
+        <div className="sec-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '2px', flex: 1, justifyContent: 'center' }}>
           {navLinks.map((link) => (
             <div key={link.href} style={{ position: 'relative' }}>
               {link.submenu ? (
@@ -84,59 +90,43 @@ export function Navbar() {
                   onMouseEnter={() => setOpenSubmenu(link.label)}
                   onMouseLeave={() => setOpenSubmenu(null)}
                 >
-                  <button
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '8px 14px',
-                      borderRadius: '8px',
-                      background: 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      color: isActive(link.href) ? 'var(--primary)' : 'rgba(255,255,255,0.85)',
-                      fontWeight: isActive(link.href) ? 600 : 500,
-                      fontSize: '14px',
-                      transition: 'color 0.2s ease',
-                    }}
-                  >
+                  <button style={{
+                    display: 'flex', alignItems: 'center', gap: '6px',
+                    padding: '7px 14px', borderRadius: '50px',
+                    background: isActive(link.href) ? '#eef1ff' : 'transparent',
+                    border: 'none', cursor: 'pointer',
+                    color: isActive(link.href) ? '#3b5bfc' : '#374151',
+                    fontWeight: isActive(link.href) ? 700 : 500,
+                    fontSize: '14px', transition: 'all 0.2s ease',
+                    fontFamily: 'inherit',
+                  }}>
+                    <span>{link.emoji}</span>
                     {link.label}
-                    <ChevronDown size={14} style={{ transition: 'transform 0.2s', transform: openSubmenu === link.label ? 'rotate(180deg)' : 'rotate(0)' }} />
+                    <ChevronDown size={13} style={{ transition: 'transform 0.2s', transform: openSubmenu === link.label ? 'rotate(180deg)' : 'rotate(0)' }} />
                   </button>
 
                   {openSubmenu === link.label && (
                     <div style={{
-                      position: 'absolute',
-                      top: '100%',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      marginTop: '8px',
-                      background: '#111827',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      borderRadius: '16px',
-                      padding: '8px',
+                      position: 'absolute', top: '100%', left: '50%',
+                      transform: 'translateX(-50%)', marginTop: '8px',
+                      background: '#ffffff',
+                      border: '1px solid #e5e9f0',
+                      borderRadius: '16px', padding: '8px',
                       minWidth: '220px',
-                      boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
-                      zIndex: 100,
-                      animation: 'fadeInUp 0.2s ease',
+                      boxShadow: '0 20px 60px rgba(0,0,0,0.12)',
+                      zIndex: 100, animation: 'navFade 0.15s ease',
                     }}>
                       {link.submenu.map((sub) => (
-                        <Link
-                          key={sub.href}
-                          href={sub.href}
-                          style={{
-                            display: 'block',
-                            padding: '10px 16px',
-                            color: isActive(sub.href) ? 'var(--primary)' : 'rgba(255,255,255,0.8)',
-                            textDecoration: 'none',
-                            borderRadius: '10px',
-                            fontSize: '14px',
-                            fontWeight: isActive(sub.href) ? 600 : 400,
-                            transition: 'all 0.2s ease',
-                            background: isActive(sub.href) ? 'rgba(59, 91, 255, 0.1)' : 'transparent',
-                          }}
-                          onMouseEnter={(e) => { if (!isActive(sub.href)) { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLElement).style.color = 'white'; } }}
-                          onMouseLeave={(e) => { if (!isActive(sub.href)) { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.8)'; } }}
+                        <Link key={sub.href} href={sub.href} style={{
+                          display: 'block', padding: '10px 14px',
+                          color: isActive(sub.href) ? '#3b5bfc' : '#374151',
+                          textDecoration: 'none', borderRadius: '10px',
+                          fontSize: '14px', fontWeight: isActive(sub.href) ? 600 : 400,
+                          background: isActive(sub.href) ? '#eef1ff' : 'transparent',
+                          transition: 'all 0.15s ease',
+                        }}
+                          onMouseEnter={e => { if (!isActive(sub.href)) { (e.currentTarget as HTMLElement).style.background = '#f8faff'; } }}
+                          onMouseLeave={e => { if (!isActive(sub.href)) { (e.currentTarget as HTMLElement).style.background = 'transparent'; } }}
                         >
                           {sub.label}
                         </Link>
@@ -145,19 +135,18 @@ export function Navbar() {
                   )}
                 </div>
               ) : (
-                <Link
-                  href={link.href}
-                  style={{
-                    display: 'block',
-                    padding: '8px 14px',
-                    borderRadius: '8px',
-                    textDecoration: 'none',
-                    color: isActive(link.href) ? 'var(--primary)' : 'rgba(255,255,255,0.85)',
-                    fontWeight: isActive(link.href) ? 600 : 500,
-                    fontSize: '14px',
-                    transition: 'color 0.2s ease',
-                  }}
+                <Link href={link.href} style={{
+                  display: 'flex', alignItems: 'center', gap: '6px',
+                  padding: '7px 14px', borderRadius: '50px', textDecoration: 'none',
+                  background: isActive(link.href) ? '#eef1ff' : 'transparent',
+                  color: isActive(link.href) ? '#3b5bfc' : '#374151',
+                  fontWeight: isActive(link.href) ? 700 : 500,
+                  fontSize: '14px', transition: 'all 0.2s ease',
+                }}
+                  onMouseEnter={e => { if (!isActive(link.href)) { (e.currentTarget as HTMLElement).style.background = '#f5f6fa'; } }}
+                  onMouseLeave={e => { if (!isActive(link.href)) { (e.currentTarget as HTMLElement).style.background = 'transparent'; } }}
                 >
+                  <span>{link.emoji}</span>
                   {link.label}
                 </Link>
               )}
@@ -165,112 +154,87 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Right actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          {mounted && (
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label="Toggle theme"
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '50%',
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-          )}
+        {/* ── RIGHT BUTTONS ── */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
 
-          <Link href="/contact" className="btn-primary" style={{ padding: '10px 22px', fontSize: '14px', display: 'none' }}>
-            Get Started
-          </Link>
-
-          <Link href="/contact" style={{
-            padding: '10px 22px',
-            borderRadius: '50px',
-            background: 'linear-gradient(135deg, var(--primary), var(--cyan))',
-            color: 'white',
-            textDecoration: 'none',
-            fontWeight: 600,
-            fontSize: '14px',
-            transition: 'all 0.3s ease',
-          }}>
-            Get Started
-          </Link>
-
-          {/* Mobile menu button */}
+          {/* Mobile hamburger */}
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
-            aria-label="Menu"
+            className="sec-hamburger"
             style={{
-              display: 'none',
-              width: '38px',
-              height: '38px',
-              borderRadius: '10px',
-              background: 'rgba(255,255,255,0.08)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              cursor: 'pointer',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'white',
+              display: 'none', width: '40px', height: '40px',
+              borderRadius: '10px', background: '#f3f4f6',
+              border: '1px solid #e5e7eb', cursor: 'pointer',
+              alignItems: 'center', justifyContent: 'center', color: '#374151',
             }}
-            className="mobile-menu-btn"
           >
             {isMobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* ── MOBILE MENU ── */}
       {isMobileOpen && (
         <div style={{
-          background: '#111827',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
-          padding: '16px',
-          animation: 'fadeInUp 0.2s ease',
+          background: '#ffffff', borderTop: '1px solid #e5e9f0',
+          padding: '12px 16px 20px', animation: 'navFade 0.2s ease',
         }}>
           {navLinks.map((link) => (
             <div key={link.href}>
-              <Link
-                href={link.href}
-                style={{
-                  display: 'block',
-                  padding: '12px 16px',
-                  color: isActive(link.href) ? 'var(--primary)' : 'rgba(255,255,255,0.85)',
-                  textDecoration: 'none',
-                  fontWeight: isActive(link.href) ? 600 : 500,
-                  fontSize: '15px',
-                  borderRadius: '10px',
-                  background: isActive(link.href) ? 'rgba(59,91,255,0.1)' : 'transparent',
-                  marginBottom: '4px',
-                }}
-              >
-                {link.label}
+              <Link href={link.href} style={{
+                display: 'flex', alignItems: 'center', gap: '8px',
+                padding: '11px 14px', color: isActive(link.href) ? '#3b5bfc' : '#374151',
+                textDecoration: 'none', fontWeight: isActive(link.href) ? 700 : 500,
+                fontSize: '15px', borderRadius: '10px',
+                background: isActive(link.href) ? '#eef1ff' : 'transparent',
+                marginBottom: '2px',
+              }}>
+                <span>{link.emoji}</span> {link.label}
               </Link>
               {link.submenu && (
-                <div style={{ paddingLeft: '16px', marginBottom: '8px' }}>
+                <div style={{ paddingLeft: '20px', marginBottom: '4px' }}>
                   {link.submenu.map((sub) => (
-                    <Link
-                      key={sub.href}
-                      href={sub.href}
-                      style={{
-                        display: 'block',
-                        padding: '8px 16px',
-                        color: 'rgba(255,255,255,0.6)',
-                        textDecoration: 'none',
-                        fontSize: '14px',
-                        borderRadius: '8px',
-                        marginBottom: '2px',
-                      }}
-                    >
+                    <Link key={sub.href} href={sub.href} style={{
+                      display: 'block', padding: '8px 14px',
+                      color: '#6b7280', textDecoration: 'none',
+                      fontSize: '14px', borderRadius: '8px', marginBottom: '2px',
+                    }}>
+                      → {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── MOBILE MENU ── */}
+      {isMobileOpen && (
+        <div style={{
+          background: '#ffffff', borderTop: '1px solid #e5e9f0',
+          padding: '12px 16px 20px', animation: 'navFade 0.2s ease',
+        }}>
+          {navLinks.map((link) => (
+            <div key={link.href}>
+              <Link href={link.href} style={{
+                display: 'flex', alignItems: 'center', gap: '8px',
+                padding: '11px 14px', color: isActive(link.href) ? '#3b5bfc' : '#374151',
+                textDecoration: 'none', fontWeight: isActive(link.href) ? 700 : 500,
+                fontSize: '15px', borderRadius: '10px',
+                background: isActive(link.href) ? '#eef1ff' : 'transparent',
+                marginBottom: '2px',
+              }}>
+                <span>{link.emoji}</span> {link.label}
+              </Link>
+              {link.submenu && (
+                <div style={{ paddingLeft: '20px', marginBottom: '4px' }}>
+                  {link.submenu.map((sub) => (
+                    <Link key={sub.href} href={sub.href} style={{
+                      display: 'block', padding: '8px 14px',
+                      color: '#6b7280', textDecoration: 'none',
+                      fontSize: '14px', borderRadius: '8px', marginBottom: '2px',
+                    }}>
                       → {sub.label}
                     </Link>
                   ))}
@@ -283,12 +247,12 @@ export function Navbar() {
 
       <style>{`
         @media (max-width: 900px) {
-          .desktop-nav { display: none !important; }
-          .mobile-menu-btn { display: flex !important; }
+          .sec-desktop-nav { display: none !important; }
+          .sec-hamburger { display: flex !important; }
         }
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(-10px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes navFade {
+          from { opacity: 0; transform: translateY(-6px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
     </nav>
