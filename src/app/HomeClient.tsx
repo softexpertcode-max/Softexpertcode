@@ -38,55 +38,55 @@ const whyUs = [
 const heroSlides = [
   {
     tag: 'Web Development',
-    line1: 'Build Fast Websites.',
-    line2: 'Scale Your Business.',
-    line3: 'Launch With Experts.',
-    desc: 'Custom Next.js, React, and full-stack web applications designed to convert visitors into loyal customers.',
+    line1: 'Websites That',
+    line2: 'Turn Visitors Into',
+    line3: 'Paying Clients.',
+    desc: 'Blazing-fast, modern Next.js and React websites crafted to elevate your brand and drive real business growth.',
     image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&q=80',
     accent: '#00D4FF',
   },
   {
     tag: 'Mobile App Development',
-    line1: 'Your App Idea.',
-    line2: 'Built For iOS & Android.',
-    line3: 'Loved By Users.',
-    desc: 'High-performance React Native & Flutter mobile apps with smooth UI, real-time features, and reliable speed.',
+    line1: 'Launch Your App.',
+    line2: 'Delight Every User.',
+    line3: 'Win The Market.',
+    desc: 'Sleek iOS and Android apps built with React Native & Flutter for seamless speed, reliability, and engagement.',
     image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&q=80',
     accent: '#10B981',
   },
   {
     tag: 'Custom Software Development',
-    line1: 'Tailored Software.',
-    line2: 'Built For Your Workflow.',
-    line3: 'Zero Compromises.',
-    desc: 'Custom ERP, CRM, SaaS platforms, and enterprise tools engineered specifically around your business goals.',
+    line1: 'Smart Software.',
+    line2: 'Built Around Your',
+    line3: 'Exact Workflow.',
+    desc: 'Custom ERP, CRM, and SaaS platforms engineered to eliminate manual work and scale your operations effortlessly.',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80',
     accent: '#3B5BFF',
   },
   {
     tag: 'AI & Automation',
-    line1: 'Automate Your Work.',
-    line2: 'Save Hours Daily.',
-    line3: 'Scale With Smart AI.',
-    desc: 'Custom AI chatbots, workflow automation, and intelligent assistants that work 24/7 for your business.',
+    line1: 'Work Smarter.',
+    line2: 'Automate Tasks',
+    line3: 'With Custom AI.',
+    desc: 'Intelligent chatbots, AI assistants, and automated workflows that save your team hours every single day.',
     image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80',
     accent: '#FFB347',
   },
   {
     tag: 'UI/UX Design',
-    line1: 'Modern Interfaces.',
-    line2: 'Crafted For Humans.',
-    line3: 'Built To Convert.',
-    desc: 'Clean, intuitive Figma prototypes and design systems that make every click effortless and engaging.',
+    line1: 'Design That Speaks.',
+    line2: 'Interfaces Users',
+    line3: 'Love To Click.',
+    desc: 'Intuitive, high-converting Figma designs and modern user experiences that make your product stand out.',
     image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=80',
     accent: '#EC4899',
   },
   {
     tag: 'Digital Marketing',
-    line1: 'Reach More Clients.',
+    line1: 'Get Seen First.',
     line2: 'Grow Your Brand.',
-    line3: 'Maximize Your ROI.',
-    desc: 'Data-driven SEO, Google & Meta Ads, and growth strategies that bring real leads and measurable revenue.',
+    line3: 'Multiply Your ROI.',
+    desc: 'Result-driven SEO, Google & Meta Ads, and digital growth campaigns built to bring qualified leads daily.',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
     accent: '#00D4FF',
   },
@@ -103,7 +103,7 @@ export default function HomeClient() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 4500);
+    }, 7000);
     return () => clearInterval(timer);
   }, []);
 
@@ -112,7 +112,7 @@ export default function HomeClient() {
   return (
     <>
       {/* ═══════════════ HERO ═══════════════ */}
-      <section ref={heroRef} className="mesh-bg noise" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '84px', paddingBottom: '48px', position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #07142e 0%, #0d234d 50%, #0a1b3d 100%)' }}>
+      <section ref={heroRef} className="mesh-bg noise" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '90px', paddingBottom: '60px', position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #07142e 0%, #0d234d 50%, #0a1b3d 100%)' }}>
         {/* Grid */}
         <div className="grid-bg" style={{ position: 'absolute', inset: 0 }} />
 
@@ -121,41 +121,32 @@ export default function HomeClient() {
         <motion.div style={{ position: 'absolute', bottom: '10%', right: '4%', width: '420px', height: '420px', background: 'radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
 
         <motion.div className="container" style={{ position: 'relative', zIndex: 1, width: '100%', y: heroY, opacity: heroOpacity }}>
-          <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '48px', alignItems: 'center' }}>
+          <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'center' }}>
 
             {/* LEFT SIDE — Text & Controls */}
             <div style={{ textAlign: 'left' }}>
-              {/* Badge */}
-              <div style={{ marginBottom: '22px' }}>
-                <span className="badge badge-blue" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', color: 'rgba(255,255,255,0.9)', padding: '7px 16px', borderRadius: '50px', fontSize: '12px', fontWeight: 600 }}>
-                  <span style={{ color: '#00D4FF', fontWeight: 800, marginRight: '6px' }}>PK</span>
-                  Pakistan&apos;s Premier Software House • {currentSlide.tag}
-                </span>
-              </div>
-
-              {/* Dynamic 3-Line Headline */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSlide}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.35 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.45 }}
                 >
-                  <h1 style={{ fontSize: 'clamp(34px, 4.6vw, 60px)', fontWeight: 900, color: 'white', lineHeight: '1.08', letterSpacing: '-2px', marginBottom: '20px' }}>
+                  <h1 style={{ fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 900, color: 'white', lineHeight: '1.1', letterSpacing: '-1.5px', marginBottom: '20px' }}>
                     {currentSlide.line1}<br />
                     <span style={{ color: currentSlide.accent }}>{currentSlide.line2}</span><br />
                     {currentSlide.line3}
                   </h1>
 
-                  <p style={{ fontSize: 'clamp(15px, 1.8vw, 18px)', color: 'rgba(255,255,255,0.72)', maxWidth: '520px', marginBottom: '30px', lineHeight: '1.7' }}>
+                  <p style={{ fontSize: 'clamp(15px, 1.7vw, 18px)', color: 'rgba(255,255,255,0.75)', maxWidth: '500px', marginBottom: '32px', lineHeight: '1.7' }}>
                     {currentSlide.desc}
                   </p>
                 </motion.div>
               </AnimatePresence>
 
               {/* CTAs */}
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '34px' }}>
+              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '28px' }}>
                 <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '50px', background: '#e2e8f0', color: '#0f172a', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 24px rgba(0,0,0,0.25)', transition: 'transform 0.2s' }}>
                   Start a Project <ArrowRight size={17} />
                 </Link>
@@ -164,83 +155,44 @@ export default function HomeClient() {
                 </Link>
               </div>
 
-              {/* 6 Service Switcher Pills */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
+              {/* Clean Slide Dots */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {heroSlides.map((slide, idx) => (
                   <button
                     key={slide.tag}
                     onClick={() => setActiveSlide(idx)}
+                    aria-label={slide.tag}
+                    title={slide.tag}
                     style={{
-                      padding: '6px 12px',
-                      borderRadius: '50px',
-                      fontSize: '12px',
-                      fontWeight: 600,
+                      width: activeSlide === idx ? '28px' : '9px',
+                      height: '9px',
+                      borderRadius: '10px',
+                      border: 'none',
                       cursor: 'pointer',
-                      border: activeSlide === idx ? `1px solid ${slide.accent}` : '1px solid rgba(255,255,255,0.12)',
-                      background: activeSlide === idx ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.03)',
-                      color: activeSlide === idx ? 'white' : 'rgba(255,255,255,0.55)',
-                      transition: 'all 0.2s ease',
+                      background: activeSlide === idx ? currentSlide.accent : 'rgba(255,255,255,0.28)',
+                      transition: 'all 0.3s ease',
                     }}
-                  >
-                    0{idx + 1} · {slide.tag}
-                  </button>
-                ))}
-              </div>
-
-              {/* Compact Stats */}
-              <div style={{ display: 'flex', gap: '28px', flexWrap: 'wrap', paddingTop: '18px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                {stats.map(({ label, value }) => (
-                  <div key={label}>
-                    <div style={{ fontSize: '24px', fontWeight: 900, color: 'white', lineHeight: 1 }}>{value}</div>
-                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginTop: '4px', fontWeight: 500 }}>{label}</div>
-                  </div>
+                  />
                 ))}
               </div>
             </div>
 
-            {/* RIGHT SIDE — Dynamic Image Card */}
+            {/* RIGHT SIDE — Clean Uniform Image Card */}
             <div style={{ position: 'relative' }}>
-              <div style={{ position: 'absolute', inset: '-24px', background: `radial-gradient(circle, ${currentSlide.accent}30 0%, transparent 70%)`, borderRadius: '32px', filter: 'blur(36px)', transition: 'background 0.5s ease' }} />
-              <div style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 28px 70px rgba(0,0,0,0.5)', aspectRatio: '16/11', background: '#0b1630' }}>
+              <div style={{ position: 'absolute', inset: '-20px', background: `radial-gradient(circle, ${currentSlide.accent}28 0%, transparent 70%)`, borderRadius: '28px', filter: 'blur(32px)', transition: 'background 0.5s ease' }} />
+              <div className="hero-image-box" style={{ position: 'relative', borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.16)', boxShadow: '0 24px 64px rgba(0,0,0,0.48)', width: '100%', height: '380px', background: '#0b1630' }}>
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={currentSlide.image}
                     src={currentSlide.image}
                     alt={currentSlide.tag}
-                    initial={{ opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
+                    transition={{ duration: 0.55 }}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
                 </AnimatePresence>
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,20,46,0.12) 0%, rgba(7,20,46,0.55) 100%)', pointerEvents: 'none' }} />
-
-                {/* Bottom overlay label */}
-                <div style={{ position: 'absolute', bottom: '18px', left: '18px', right: '18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                  <div style={{ background: 'rgba(7,20,46,0.82)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '14px', padding: '10px 16px' }}>
-                    <div style={{ fontSize: '11px', color: currentSlide.accent, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>Featured Service 0{activeSlide + 1}/06</div>
-                    <div style={{ fontSize: '15px', color: 'white', fontWeight: 800 }}>{currentSlide.tag}</div>
-                  </div>
-                  <div style={{ display: 'flex', gap: '6px' }}>
-                    {heroSlides.map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setActiveSlide(idx)}
-                        aria-label={`Slide ${idx + 1}`}
-                        style={{
-                          width: activeSlide === idx ? '22px' : '8px',
-                          height: '8px',
-                          borderRadius: '10px',
-                          border: 'none',
-                          cursor: 'pointer',
-                          background: activeSlide === idx ? currentSlide.accent : 'rgba(255,255,255,0.35)',
-                          transition: 'all 0.25s ease',
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -251,7 +203,10 @@ export default function HomeClient() {
           @media (max-width: 900px) {
             .hero-grid {
               grid-template-columns: 1fr !important;
-              gap: 36px !important;
+              gap: 32px !important;
+            }
+            .hero-image-box {
+              height: 260px !important;
             }
           }
         `}</style>
