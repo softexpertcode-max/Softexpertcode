@@ -71,7 +71,7 @@ export function Navbar() {
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
           <Image src="/logo.png" alt="SoftExpertCode logo" width={36} height={36} className="logo-svg" />
           <span className="logo-text">
-            SOFT<span style={{ color: 'var(--cyan)' }}>EXPERT</span>CODE
+            SOFT<span style={{ color: 'var(--cyan)' }}>EXPERT</span> CODE
           </span>
         </Link>
 

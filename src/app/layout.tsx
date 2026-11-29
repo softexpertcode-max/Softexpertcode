@@ -11,7 +11,7 @@ import { SplashScreen } from '@/components/ui/SplashScreen';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: { default: 'SoftExpert Code | Professional Software House Pakistan', template: 'SoftExpert Code | %s' },
+  title: { default: 'SoftExpertCode | Professional Software House Pakistan', template: 'SoftExpertCode | %s' },
   description: 'SoftExpertCode — Pakistan ka premier software house. Web Development, AI Automation, SQA, Digital Marketing, aur Digital Growth services. Expert team, modern tech, real results.',
   keywords: ['software house pakistan', 'web development pakistan', 'AI automation', 'SQA testing', 'digital marketing pakistan', 'Next.js developer pakistan', 'softexpertcode'],
   authors: [{ name: 'SoftExpert Code' }],
