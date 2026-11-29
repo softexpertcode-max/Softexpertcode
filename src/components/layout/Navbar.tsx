@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { LogoSVG } from '@/components/ui/LogoSVG';
+import { ChevronDown, Sun, Moon, X, Menu } from 'lucide-react';
 
 const navLinks = [
   { label: 'Home', href: '/' },
