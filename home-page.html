@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SoftExpert Code – Home</title>
+  <link rel="stylesheet" href="styles/home-page.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <div class="nav-logo">
+        <img src="logo.png" alt="SoftExpert Code Logo" class="logo-img"/>
+        <div class="logo-text">
+          <span class="logo-title">SoftExpert Code</span>
+          <span class="logo-sub">Software Solutions</span>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="nav-links">
+        <a href="home-page.html" class="nav-link active">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="services.html" class="nav-link">
+          <i class="fas fa-cogs"></i> Services
+        </a>
+        <a href="portfolio.html" class="nav-link">
+          <i class="fas fa-briefcase"></i> Portfolio
+        </a>
+        <a href="about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i> About
+        </a>
+        <a href="contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i> Contact
+        </a>
+      </nav>
+
+      <!-- Auth Buttons -->
+      <div class="nav-auth">
+        <button class="btn-login">Login</button>
+        <button class="btn-register">Get Started</button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="home-page.html" class="mobile-link active">Home</a>
+      <a href="services.html" class="mobile-link">Services</a>
+      <a href="portfolio.html" class="mobile-link">Portfolio</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+      <div class="mobile-auth">
+        <button class="btn-login">Login</button>
+        <button class="btn-register">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-container">
+
+      <!-- Hero Left Content -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Pakistan's #1 Software Development Agency
+        </div>
+
+        <h1 class="hero-title">
+          Build Your<br/>
+          <span class="hero-title-green">Digital Future.</span><br/>
+          Code With Experts.
+        </h1>
+
+        <p class="hero-desc">
+          Professional web development, mobile apps, and custom software solutions.
+          We turn your ideas into powerful digital products — fast, reliable, and scalable.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-buttons">
+          <a href="services.html" class="btn-primary">
+            <i class="fas fa-rocket"></i> Our Services
+          </a>
+          <a href="portfolio.html" class="btn-secondary">
+            <i class="fas fa-eye"></i> View Portfolio
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">150+</span>
+            <span class="stat-label">Projects Done</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">80+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Visual -->
+      <div class="hero-visual">
+        <div class="hero-card-wrap">
+          <div class="hero-glow"></div>
+          <div class="floating-card card-1">
+            <i class="fas fa-code"></i>
+            <span>Web Development</span>
+          </div>
+          <div class="floating-card card-2">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Mobile Apps</span>
+          </div>
+          <div class="floating-card card-3">
+            <i class="fas fa-database"></i>
+            <span>Backend Systems</span>
+          </div>
+          <div class="hero-logo-big">
+            <img src="logo.png" alt="SoftExpert Code" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Background Shapes -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-dots"></div>
+  </section>
+
+  <!-- ===== SERVICES PREVIEW ===== -->
+  <section class="services-preview">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-title">Our Core Services</h2>
+        <p class="section-desc">From concept to deployment — we handle everything</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(59,130,246,0.15); color: #3b82f6;">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Web Development</h3>
+          <p>Modern, responsive websites built with the latest technologies like React, Next.js, and more.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(16,185,129,0.15); color: #10b981;">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile Apps</h3>
+          <p>iOS & Android applications that provide seamless user experiences and high performance.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(249,115,22,0.15); color: #f97316;">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful, user-friendly interfaces designed to convert visitors into loyal customers.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">
+            <i class="fas fa-server"></i>
+          </div>
+          <h3>Backend & APIs</h3>
+          <p>Scalable server-side solutions, REST APIs, and database architecture for your business.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Let's build something amazing together. Get a free consultation today.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn-cta-primary">
+          <i class="fas fa-paper-plane"></i> Contact Us
+        </a>
+        <a href="portfolio.html" class="btn-cta-outline">
+          <i class="fas fa-eye"></i> See Our Work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="logo.png" alt="SoftExpert Code" class="footer-logo"/>
+        <span>SoftExpert Code</span>
+      </div>
+      <p class="footer-copy">© 2024 SoftExpert Code. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('active');
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
