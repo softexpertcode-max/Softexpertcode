@@ -51,7 +51,7 @@ const heroSlides = [
     line2: 'Delight Every User',
     line3: 'Win The Market',
     desc: 'Sleek iOS and Android apps built for seamless speed reliability and lasting engagement',
-    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=900&q=80',
+    image: '/images/hero/mobile-app.jpg',
     accent: '#10B981',
   },
   {
@@ -180,7 +180,7 @@ export default function HomeClient() {
             {/* RIGHT SIDE — Clean Uniform Image Card */}
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', inset: '-20px', background: `radial-gradient(circle, ${currentSlide.accent}28 0%, transparent 70%)`, borderRadius: '28px', filter: 'blur(32px)', transition: 'background 0.5s ease' }} />
-              <div className="hero-image-box" style={{ position: 'relative', borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.16)', boxShadow: '0 24px 64px rgba(0,0,0,0.48)', width: '100%', height: '380px', background: '#0b1630' }}>
+              <div className="hero-image-box" style={{ position: 'relative', borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.16)', boxShadow: '0 24px 64px rgba(0,0,0,0.48)', width: '100%', aspectRatio: '16 / 10', background: '#0b1630' }}>
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={currentSlide.image}
@@ -190,7 +190,7 @@ export default function HomeClient() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.55 }}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
                   />
                 </AnimatePresence>
               </div>
@@ -204,9 +204,6 @@ export default function HomeClient() {
             .hero-grid {
               grid-template-columns: 1fr !important;
               gap: 32px !important;
-            }
-            .hero-image-box {
-              height: 260px !important;
             }
           }
         `}</style>
