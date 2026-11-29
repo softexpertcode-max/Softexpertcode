@@ -3,10 +3,10 @@ export function LogoSVG({ size = 40, className = '' }: { size?: number; classNam
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 110"
+      viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={className} preserveAspectRatio="xMidYMid meet"
     >
       {/* Upper chevron */}
       <path d="M13 57 L50 17 L87 57 L76 57 L50 33 L24 57 Z" fill="#4361EE" />

@@ -68,8 +68,8 @@ export function Navbar() {
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Logo */}
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-          <LogoSVG size={36} />
-          <span style={{ fontWeight: 800, fontSize: '17px', color: 'white', letterSpacing: '-0.3px' }}>
+          <LogoSVG size={36} className="logo-svg" />
+          <span className="logo-text">
             SOFT<span style={{ color: 'var(--cyan)' }}>EXPERT</span>CODE
           </span>
         </Link>
