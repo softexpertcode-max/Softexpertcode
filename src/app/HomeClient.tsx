@@ -1,8 +1,8 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown } from 'lucide-react';
 import contentData from '@/data/content.json';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
@@ -35,82 +35,226 @@ const whyUs = [
   "NDA & IP ownership guaranteed",
 ];
 
+const heroSlides = [
+  {
+    tag: 'Web Development',
+    line1: 'Build Fast Websites.',
+    line2: 'Scale Your Business.',
+    line3: 'Launch With Experts.',
+    desc: 'Custom Next.js, React, and full-stack web applications designed to convert visitors into loyal customers.',
+    image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&q=80',
+    accent: '#00D4FF',
+  },
+  {
+    tag: 'Mobile App Development',
+    line1: 'Your App Idea.',
+    line2: 'Built For iOS & Android.',
+    line3: 'Loved By Users.',
+    desc: 'High-performance React Native & Flutter mobile apps with smooth UI, real-time features, and reliable speed.',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&q=80',
+    accent: '#10B981',
+  },
+  {
+    tag: 'Custom Software Development',
+    line1: 'Tailored Software.',
+    line2: 'Built For Your Workflow.',
+    line3: 'Zero Compromises.',
+    desc: 'Custom ERP, CRM, SaaS platforms, and enterprise tools engineered specifically around your business goals.',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80',
+    accent: '#3B5BFF',
+  },
+  {
+    tag: 'AI & Automation',
+    line1: 'Automate Your Work.',
+    line2: 'Save Hours Daily.',
+    line3: 'Scale With Smart AI.',
+    desc: 'Custom AI chatbots, workflow automation, and intelligent assistants that work 24/7 for your business.',
+    image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80',
+    accent: '#FFB347',
+  },
+  {
+    tag: 'UI/UX Design',
+    line1: 'Modern Interfaces.',
+    line2: 'Crafted For Humans.',
+    line3: 'Built To Convert.',
+    desc: 'Clean, intuitive Figma prototypes and design systems that make every click effortless and engaging.',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=80',
+    accent: '#EC4899',
+  },
+  {
+    tag: 'Digital Marketing',
+    line1: 'Reach More Clients.',
+    line2: 'Grow Your Brand.',
+    line3: 'Maximize Your ROI.',
+    desc: 'Data-driven SEO, Google & Meta Ads, and growth strategies that bring real leads and measurable revenue.',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
+    accent: '#00D4FF',
+  },
+];
+
 export default function HomeClient() {
   const { services } = contentData;
   const heroRef = useRef<HTMLElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentSlide = heroSlides[activeSlide];
+
   return (
     <>
       {/* ═══════════════ HERO ═══════════════ */}
-      <section ref={heroRef} className="mesh-bg noise" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '100px', position: 'relative', overflow: 'hidden' }}>
+      <section ref={heroRef} className="mesh-bg noise" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '84px', paddingBottom: '48px', position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #07142e 0%, #0d234d 50%, #0a1b3d 100%)' }}>
         {/* Grid */}
         <div className="grid-bg" style={{ position: 'absolute', inset: 0 }} />
 
         {/* Animated orbs */}
-        <motion.div style={{ position: 'absolute', top: '15%', left: '8%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(59,91,255,0.12) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
-        <motion.div style={{ position: 'absolute', bottom: '15%', right: '5%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(0,212,255,0.09) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
+        <motion.div style={{ position: 'absolute', top: '12%', left: '4%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(59,91,255,0.14) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
+        <motion.div style={{ position: 'absolute', bottom: '10%', right: '4%', width: '420px', height: '420px', background: 'radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%)', borderRadius: '50%', filter: 'blur(60px)', y: heroY }} />
 
-        {/* Floating geometric shapes */}
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', top: '20%', right: '12%', width: '80px', height: '80px', border: '1px solid rgba(59,91,255,0.2)', borderRadius: '20px', opacity: 0.4 }} />
-        <motion.div animate={{ rotate: -360 }} transition={{ duration: 25, repeat: Infinity, ease: 'linear' }} style={{ position: 'absolute', bottom: '25%', left: '8%', width: '50px', height: '50px', border: '1px solid rgba(0,212,255,0.2)', borderRadius: '12px', opacity: 0.3 }} />
-        <motion.div className="float" style={{ position: 'absolute', top: '40%', right: '6%', width: '14px', height: '14px', background: '#FFB347', borderRadius: '50%', opacity: 0.6 }} />
-        <motion.div className="float" style={{ position: 'absolute', top: '65%', left: '6%', width: '10px', height: '10px', background: '#3B5BFF', borderRadius: '50%', opacity: 0.5, animationDelay: '1.5s' }} />
+        <motion.div className="container" style={{ position: 'relative', zIndex: 1, width: '100%', y: heroY, opacity: heroOpacity }}>
+          <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '48px', alignItems: 'center' }}>
 
-        <motion.div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center', y: heroY, opacity: heroOpacity }}>
-          <motion.div variants={stagger} initial="hidden" animate="show">
-            {/* Badge */}
-            <motion.div variants={fadeUp} style={{ marginBottom: '28px' }}>
-              <span className="badge badge-blue">
-                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#00D4FF', animation: 'wa-pulse 2s infinite' }} />
-                Pakistan&apos;s Premier Software House
-              </span>
-            </motion.div>
+            {/* LEFT SIDE — Text & Controls */}
+            <div style={{ textAlign: 'left' }}>
+              {/* Badge */}
+              <div style={{ marginBottom: '22px' }}>
+                <span className="badge badge-blue" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', color: 'rgba(255,255,255,0.9)', padding: '7px 16px', borderRadius: '50px', fontSize: '12px', fontWeight: 600 }}>
+                  <span style={{ color: '#00D4FF', fontWeight: 800, marginRight: '6px' }}>PK</span>
+                  Pakistan&apos;s Premier Software House • {currentSlide.tag}
+                </span>
+              </div>
 
-            {/* Headline */}
-            <motion.h1 variants={fadeUp} style={{ fontSize: 'clamp(42px, 8vw, 88px)', fontWeight: 900, color: 'white', lineHeight: '1.05', letterSpacing: '-3px', marginBottom: '24px' }}>
-              We Build Digital<br />
-              <span className="gradient-text">Products That</span><br />
-              Actually Work
-            </motion.h1>
+              {/* Dynamic 3-Line Headline */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  <h1 style={{ fontSize: 'clamp(34px, 4.6vw, 60px)', fontWeight: 900, color: 'white', lineHeight: '1.08', letterSpacing: '-2px', marginBottom: '20px' }}>
+                    {currentSlide.line1}<br />
+                    <span style={{ color: currentSlide.accent }}>{currentSlide.line2}</span><br />
+                    {currentSlide.line3}
+                  </h1>
 
-            {/* Subheadline */}
-            <motion.p variants={fadeUp} style={{ fontSize: 'clamp(16px, 2.5vw, 20px)', color: 'rgba(255,255,255,0.6)', maxWidth: '580px', margin: '0 auto 44px', lineHeight: '1.7' }}>
-              Web development, AI automation, SQA testing & digital marketing — built by people who care about your results, not just your invoice.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div variants={fadeUp} style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '72px' }}>
-              <Link href="/contact" className="btn-primary">
-                Start a Project <ArrowRight size={18} />
-              </Link>
-              <Link href="/services" className="btn-ghost">
-                Our Services
-              </Link>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div variants={stagger} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '16px', maxWidth: '640px', margin: '0 auto' }}>
-              {stats.map(({ label, value, icon: Icon, color }) => (
-                <motion.div key={label} variants={fadeUp} style={{ padding: '20px 16px', borderRadius: '16px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', textAlign: 'center' }}>
-                  <Icon size={18} color={color} style={{ marginBottom: '8px' }} />
-                  <div style={{ fontSize: '30px', fontWeight: 900, color: 'white', lineHeight: 1 }}>{value}</div>
-                  <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginTop: '4px', fontWeight: 500 }}>{label}</div>
+                  <p style={{ fontSize: 'clamp(15px, 1.8vw, 18px)', color: 'rgba(255,255,255,0.72)', maxWidth: '520px', marginBottom: '30px', lineHeight: '1.7' }}>
+                    {currentSlide.desc}
+                  </p>
                 </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
+              </AnimatePresence>
 
-          {/* Scroll hint */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }} style={{ marginTop: '56px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-            <span style={{ color: 'rgba(255,255,255,0.25)', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase' }}>Scroll</span>
-            <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.4 }}>
-              <ChevronDown size={18} color="rgba(255,255,255,0.25)" />
-            </motion.div>
-          </motion.div>
+              {/* CTAs */}
+              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '34px' }}>
+                <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '50px', background: '#e2e8f0', color: '#0f172a', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 24px rgba(0,0,0,0.25)', transition: 'transform 0.2s' }}>
+                  Start a Project <ArrowRight size={17} />
+                </Link>
+                <Link href="/services" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '50px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.25)', color: 'white', fontWeight: 600, fontSize: '15px', textDecoration: 'none', transition: 'background 0.2s' }}>
+                  Our Services
+                </Link>
+              </div>
+
+              {/* 6 Service Switcher Pills */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.tag}
+                    onClick={() => setActiveSlide(idx)}
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: '50px',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      border: activeSlide === idx ? `1px solid ${slide.accent}` : '1px solid rgba(255,255,255,0.12)',
+                      background: activeSlide === idx ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.03)',
+                      color: activeSlide === idx ? 'white' : 'rgba(255,255,255,0.55)',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    0{idx + 1} · {slide.tag}
+                  </button>
+                ))}
+              </div>
+
+              {/* Compact Stats */}
+              <div style={{ display: 'flex', gap: '28px', flexWrap: 'wrap', paddingTop: '18px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                {stats.map(({ label, value }) => (
+                  <div key={label}>
+                    <div style={{ fontSize: '24px', fontWeight: 900, color: 'white', lineHeight: 1 }}>{value}</div>
+                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginTop: '4px', fontWeight: 500 }}>{label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* RIGHT SIDE — Dynamic Image Card */}
+            <div style={{ position: 'relative' }}>
+              <div style={{ position: 'absolute', inset: '-24px', background: `radial-gradient(circle, ${currentSlide.accent}30 0%, transparent 70%)`, borderRadius: '32px', filter: 'blur(36px)', transition: 'background 0.5s ease' }} />
+              <div style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 28px 70px rgba(0,0,0,0.5)', aspectRatio: '16/11', background: '#0b1630' }}>
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentSlide.image}
+                    src={currentSlide.image}
+                    alt={currentSlide.tag}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                </AnimatePresence>
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,20,46,0.12) 0%, rgba(7,20,46,0.55) 100%)', pointerEvents: 'none' }} />
+
+                {/* Bottom overlay label */}
+                <div style={{ position: 'absolute', bottom: '18px', left: '18px', right: '18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+                  <div style={{ background: 'rgba(7,20,46,0.82)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '14px', padding: '10px 16px' }}>
+                    <div style={{ fontSize: '11px', color: currentSlide.accent, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>Featured Service 0{activeSlide + 1}/06</div>
+                    <div style={{ fontSize: '15px', color: 'white', fontWeight: 800 }}>{currentSlide.tag}</div>
+                  </div>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    {heroSlides.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        style={{
+                          width: activeSlide === idx ? '22px' : '8px',
+                          height: '8px',
+                          borderRadius: '10px',
+                          border: 'none',
+                          cursor: 'pointer',
+                          background: activeSlide === idx ? currentSlide.accent : 'rgba(255,255,255,0.35)',
+                          transition: 'all 0.25s ease',
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </motion.div>
+
+        <style>{`
+          @media (max-width: 900px) {
+            .hero-grid {
+              grid-template-columns: 1fr !important;
+              gap: 36px !important;
+            }
+          }
+        `}</style>
       </section>
 
       {/* ═══════════════ SERVICES ═══════════════ */}
