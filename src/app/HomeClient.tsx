@@ -114,9 +114,11 @@ export default function HomeClient() {
       </section>
 
       {/* ═══════════════ SERVICES ═══════════════ */}
-      <section className="section" style={{ background: 'var(--bg)' }}>
+      <section className="section" style={{ background: 'var(--bg)', padding: '100px 0' }}>
         <div className="container">
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} style={{ textAlign: 'center', marginBottom: '56px' }}>
+
+          {/* Section Header */}
+          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} style={{ textAlign: 'center', marginBottom: '80px' }}>
             <motion.div variants={fadeUp} style={{ marginBottom: '16px' }}>
               <span className="badge badge-blue">What We Do</span>
             </motion.div>
@@ -124,64 +126,195 @@ export default function HomeClient() {
               Services Built for <span className="gradient-text">Real Results</span>
             </motion.h2>
             <motion.p variants={fadeUp} style={{ color: 'var(--muted)', fontSize: '17px', maxWidth: '480px', margin: '0 auto' }}>
-              End-to-end digital solutions crafted by experts who understand Pakistani businesses.
+              End-to-end digital solutions crafted by experts who understand your business.
             </motion.p>
           </motion.div>
 
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+          {/* Alternating Service Rows */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}>
             {services.map((service, i) => {
               const Icon = iconMap[service.icon] || Code2;
+              const isEven = i % 2 === 0;
               return (
-                <motion.div key={service.id} variants={fadeUp} whileHover={{ y: -8, transition: { duration: 0.2 } }}>
-                  <Link href={`/services/${service.id}`} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                    <div className="light-card" style={{ overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column', cursor: 'pointer' }}>
-                      {/* Visual Header */}
-                      <div style={{ height: '160px', background: service.gradient, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        {/* Dot grid */}
-                        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-                        {/* Glow */}
-                        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 60%)' }} />
-                        {/* Number */}
-                        <span style={{ position: 'absolute', top: '12px', left: '16px', fontSize: '11px', color: 'rgba(255,255,255,0.4)', fontWeight: 700, letterSpacing: '1px' }}>
-                          0{i + 1}
-                        </span>
-                        <motion.div whileHover={{ scale: 1.1, rotate: 5 }} transition={{ type: 'spring', stiffness: 300 }}>
-                          <Icon size={52} color="white" style={{ filter: 'drop-shadow(0 4px 20px rgba(0,0,0,0.3))' }} />
-                        </motion.div>
-                      </div>
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '60px',
+                    alignItems: 'center',
+                  }}
+                  className="service-row"
+                >
+                  {/* TEXT SIDE */}
+                  <div style={{ order: isEven ? 1 : 2 }}>
+                    {/* Number + badge */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                      <span style={{
+                        fontSize: '12px', fontWeight: 800, letterSpacing: '2px',
+                        color: service.color, textTransform: 'uppercase',
+                        background: `${service.color}18`,
+                        border: `1px solid ${service.color}30`,
+                        padding: '4px 12px', borderRadius: '50px',
+                      }}>
+                        0{i + 1}
+                      </span>
+                      <div style={{ height: '1px', flex: 1, background: `linear-gradient(90deg, ${service.color}40, transparent)` }} />
+                    </div>
 
-                      {/* Content */}
-                      <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '8px', color: 'var(--fg)' }}>{service.title}</h3>
-                        <p style={{ color: 'var(--muted)', fontSize: '14px', lineHeight: '1.7', marginBottom: '16px', flex: 1 }}>{service.shortDesc}</p>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                          {service.technologies.slice(0, 4).map(t => (
-                            <span key={t} className="tag" style={{ background: `${service.color}12`, color: service.color, border: `1px solid ${service.color}25`, fontSize: '11px', padding: '3px 10px', borderRadius: '20px', fontWeight: 600 }}>{t}</span>
-                          ))}
+                    {/* Icon + Title */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
+                      <div style={{
+                        width: '52px', height: '52px', borderRadius: '14px',
+                        background: service.gradient,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        flexShrink: 0,
+                        boxShadow: `0 8px 24px ${service.color}30`,
+                      }}>
+                        <Icon size={26} color="white" />
+                      </div>
+                      <h3 style={{ fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 900, color: 'var(--fg)', letterSpacing: '-0.5px', lineHeight: 1.2 }}>
+                        {service.title}
+                      </h3>
+                    </div>
+
+                    {/* Description */}
+                    <p style={{ color: 'var(--muted)', fontSize: '16px', lineHeight: '1.8', marginBottom: '24px' }}>
+                      {service.shortDesc}
+                    </p>
+
+                    {/* Features list */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '28px' }}>
+                      {service.features.slice(0, 4).map((f: string) => (
+                        <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: service.color, flexShrink: 0 }} />
+                          <span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 500 }}>{f}</span>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-                          <div>
-                            <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 500 }}>Starting from</div>
-                            <div style={{ fontSize: '16px', fontWeight: 800, color: service.color }}>{service.startingPrice}</div>
+                      ))}
+                    </div>
+
+                    {/* Tech tags */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '28px' }}>
+                      {service.technologies.slice(0, 5).map((t: string) => (
+                        <span key={t} style={{
+                          background: `${service.color}12`, color: service.color,
+                          border: `1px solid ${service.color}25`,
+                          fontSize: '11px', padding: '4px 12px',
+                          borderRadius: '20px', fontWeight: 600,
+                        }}>{t}</span>
+                      ))}
+                    </div>
+
+                    {/* Price + CTA */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
+                      <div>
+                        <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 500, marginBottom: '2px' }}>Starting from</div>
+                        <div style={{ fontSize: '20px', fontWeight: 900, color: service.color }}>{service.startingPrice}</div>
+                      </div>
+                      <Link href={`/services/${service.id}`} style={{
+                        display: 'inline-flex', alignItems: 'center', gap: '8px',
+                        padding: '12px 24px', borderRadius: '50px', textDecoration: 'none',
+                        background: service.gradient, color: 'white',
+                        fontWeight: 700, fontSize: '14px',
+                        boxShadow: `0 4px 20px ${service.color}35`,
+                        transition: 'all 0.3s ease',
+                      }}>
+                        Learn More <ArrowRight size={15} />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* IMAGE SIDE */}
+                  <div style={{ order: isEven ? 2 : 1, position: 'relative' }}>
+                    {/* Glow */}
+                    <div style={{
+                      position: 'absolute', inset: '-20px',
+                      background: `radial-gradient(circle, ${service.color}20 0%, transparent 70%)`,
+                      borderRadius: '32px', filter: 'blur(30px)',
+                    }} />
+                    {/* Image box */}
+                    <div style={{
+                      position: 'relative',
+                      borderRadius: '24px', overflow: 'hidden',
+                      border: `1px solid ${service.color}25`,
+                      boxShadow: `0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px ${service.color}15`,
+                      aspectRatio: '4/3',
+                    }}>
+                      {/* Gradient overlay */}
+                      <div style={{
+                        position: 'absolute', inset: 0, zIndex: 1,
+                        background: `linear-gradient(135deg, ${service.color}30 0%, transparent 60%)`,
+                      }} />
+                      {/* Background image */}
+                      <div style={{
+                        width: '100%', height: '100%',
+                        background: service.gradient,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        position: 'relative',
+                      }}>
+                        {/* Dot grid */}
+                        <div style={{
+                          position: 'absolute', inset: 0,
+                          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px)',
+                          backgroundSize: '28px 28px',
+                        }} />
+                        {/* Big icon */}
+                        <motion.div
+                          animate={{ y: [0, -12, 0] }}
+                          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                          style={{ position: 'relative', zIndex: 2 }}
+                        >
+                          <div style={{
+                            width: '120px', height: '120px', borderRadius: '28px',
+                            background: 'rgba(255,255,255,0.12)',
+                            border: '1px solid rgba(255,255,255,0.25)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            backdropFilter: 'blur(10px)',
+                          }}>
+                            <Icon size={60} color="white" style={{ filter: 'drop-shadow(0 4px 20px rgba(0,0,0,0.3))' }} />
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: service.color, fontSize: '13px', fontWeight: 700 }}>
-                            Details <ArrowRight size={14} />
-                          </div>
+                        </motion.div>
+                        {/* Corner label */}
+                        <div style={{
+                          position: 'absolute', bottom: '20px', right: '20px', zIndex: 2,
+                          background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(10px)',
+                          border: '1px solid rgba(255,255,255,0.1)',
+                          borderRadius: '12px', padding: '8px 14px',
+                          color: 'white', fontSize: '12px', fontWeight: 700,
+                        }}>
+                          {service.startingPrice}
                         </div>
                       </div>
                     </div>
-                  </Link>
+                  </div>
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} style={{ textAlign: 'center', marginTop: '48px' }}>
+          {/* View All CTA */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} style={{ textAlign: 'center', marginTop: '72px' }}>
             <Link href="/services" className="btn-outline">
               View All Services <ArrowRight size={16} />
             </Link>
           </motion.div>
         </div>
+
+        <style>{`
+          @media (max-width: 768px) {
+            .service-row {
+              grid-template-columns: 1fr !important;
+              gap: 32px !important;
+            }
+            .service-row > div {
+              order: unset !important;
+            }
+          }
+        `}</style>
       </section>
 
       {/* ═══════════════ WHY US ═══════════════ */}

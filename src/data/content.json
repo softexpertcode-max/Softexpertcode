@@ -20,7 +20,7 @@
       "icon": "Code2",
       "title": "Web Development",
       "shortDesc": "Your website is your 24/7 salesperson. We build fast, beautiful, conversion-focused web apps that actually grow your business.",
-      "description": "We build high-performance websites and web applications that look great AND deliver results. No bloated templates, no copy-paste solutions — everything custom-built for your specific business goals. From startup landing pages to complex enterprise platforms, our developers craft pixel-perfect solutions using the latest technologies.",
+      "description": "We build high-performance websites and web applications that look great AND deliver results. Everything custom-built for your specific business goals — from startup landing pages to complex enterprise platforms.",
       "features": [
         "Next.js / React Applications",
         "Full-Stack Development",
@@ -35,36 +35,61 @@
       "deliveryTime": "4–12 hafta",
       "startingPrice": "Rs. 50,000",
       "color": "#3B5BFF",
-      "gradient": "linear-gradient(135deg, #1a1a6e 0%, #3B5BFF 50%, #00D4FF 100%)"
+      "gradient": "linear-gradient(135deg, #1a1a6e 0%, #3B5BFF 50%, #00D4FF 100%)",
+      "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80"
     },
     {
-      "id": "sqa",
-      "icon": "ShieldCheck",
-      "title": "Software Quality Assurance",
-      "shortDesc": "Bugs cost money and clients. We catch them before your users do — with thorough, professional testing at every stage.",
-      "description": "One bad bug at the wrong time can cost you clients, revenue, and reputation. Our SQA team doesn't just test — we think like your most critical users and find the gaps that others miss. We implement rigorous testing methodologies to ensure your software is bulletproof before it reaches your customers.",
+      "id": "mobile-app",
+      "icon": "Rocket",
+      "title": "Mobile App Development",
+      "shortDesc": "iOS & Android apps that users love. We build fast, smooth, and scalable mobile applications that keep your customers engaged.",
+      "description": "Mobile is where your customers live. We build native and cross-platform apps that perform flawlessly on every device — with beautiful UI, fast loading, and intuitive experiences that keep users coming back.",
       "features": [
-        "Manual & Automated Testing",
-        "Performance & Load Testing",
-        "Security & Penetration Testing",
-        "API Testing with Postman",
-        "Mobile App Testing",
-        "Regression Testing",
-        "Bug Tracking & Detailed Reports",
-        "Test Strategy Consulting"
+        "React Native & Flutter Apps",
+        "iOS & Android Development",
+        "Push Notifications",
+        "Offline Support",
+        "App Store Submission",
+        "In-App Purchases",
+        "Real-time Features",
+        "API Integration"
       ],
-      "technologies": ["Selenium", "Cypress", "Jest", "Postman", "JMeter", "JIRA", "TestRail"],
-      "deliveryTime": "2–6 hafta",
-      "startingPrice": "Rs. 30,000",
+      "technologies": ["React Native", "Flutter", "Swift", "Kotlin", "Firebase", "Expo", "Redux"],
+      "deliveryTime": "6–16 hafta",
+      "startingPrice": "Rs. 80,000",
       "color": "#00D4FF",
-      "gradient": "linear-gradient(135deg, #003d4d 0%, #006080 50%, #00D4FF 100%)"
+      "gradient": "linear-gradient(135deg, #003d4d 0%, #006080 50%, #00D4FF 100%)",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80"
+    },
+    {
+      "id": "custom-software",
+      "icon": "ShieldCheck",
+      "title": "Custom Software Development",
+      "shortDesc": "Off-the-shelf software holding you back? We build exactly what your business needs — no compromises, no workarounds.",
+      "description": "Every business has unique challenges that generic software can't solve. We design and build custom software solutions from the ground up — tailored precisely to your workflows, your team, and your growth plans.",
+      "features": [
+        "Business Process Automation",
+        "ERP & CRM Systems",
+        "SaaS Product Development",
+        "Database Architecture",
+        "Third-party Integrations",
+        "Legacy System Modernization",
+        "Admin Dashboards",
+        "Scalable Cloud Architecture"
+      ],
+      "technologies": ["Node.js", "Python", "PostgreSQL", "MongoDB", "Docker", "AWS", "Redis", "GraphQL"],
+      "deliveryTime": "8–20 hafta",
+      "startingPrice": "Rs. 1,20,000",
+      "color": "#10B981",
+      "gradient": "linear-gradient(135deg, #003d2b 0%, #065f46 50%, #10B981 100%)",
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80"
     },
     {
       "id": "ai-automation",
       "icon": "Bot",
-      "title": "AI Automation",
+      "title": "AI & Automation",
       "shortDesc": "Stop doing manually what AI can do in seconds. We build smart automations that save hours and scale your business effortlessly.",
-      "description": "AI isn't the future — it's right now. And businesses that adopt it today will outcompete everyone tomorrow. We integrate cutting-edge AI into your existing workflows, build custom chatbots, automate repetitive tasks, and create intelligent systems that make smarter decisions at scale — so you can focus on what actually matters.",
+      "description": "AI isn't the future — it's right now. We integrate cutting-edge AI into your existing workflows, build custom chatbots, automate repetitive tasks, and create intelligent systems that make smarter decisions at scale.",
       "features": [
         "Custom AI Chatbots & Assistants",
         "Workflow Automation (RPA)",
@@ -79,14 +104,38 @@
       "deliveryTime": "3–8 hafta",
       "startingPrice": "Rs. 80,000",
       "color": "#FFB347",
-      "gradient": "linear-gradient(135deg, #3d2000 0%, #7a4000 50%, #FFB347 100%)"
+      "gradient": "linear-gradient(135deg, #3d2000 0%, #7a4000 50%, #FFB347 100%)",
+      "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80"
+    },
+    {
+      "id": "ui-ux-design",
+      "icon": "Share2",
+      "title": "UI/UX Design",
+      "shortDesc": "Beautiful designs that convert. We craft user experiences that look stunning and guide your users to take action.",
+      "description": "Great design is not just about looking good — it's about making every click, scroll, and interaction feel effortless. Our designers create interfaces that users love and that drive real business results.",
+      "features": [
+        "User Research & Analysis",
+        "Wireframing & Prototyping",
+        "Visual UI Design",
+        "Design System Creation",
+        "Mobile App Design",
+        "Landing Page Design",
+        "Figma Handoff",
+        "Usability Testing"
+      ],
+      "technologies": ["Figma", "Adobe XD", "Framer", "Principle", "Zeplin", "Lottie", "Spline"],
+      "deliveryTime": "2–6 hafta",
+      "startingPrice": "Rs. 40,000",
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #500030 0%, #9d174d 50%, #EC4899 100%)",
+      "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80"
     },
     {
       "id": "digital-marketing",
       "icon": "TrendingUp",
       "title": "Digital Marketing",
       "shortDesc": "Great products deserve great audiences. We bring the right people to your business with data-backed marketing that converts.",
-      "description": "You could have the best product in the world — but if nobody sees it, it doesn't matter. Our digital marketing team crafts strategies that don't just drive traffic, they drive the RIGHT traffic. We use real data to make real decisions, and we're obsessed with ROI, not vanity metrics.",
+      "description": "You could have the best product in the world — but if nobody sees it, it doesn't matter. Our digital marketing team crafts strategies that drive the RIGHT traffic using real data, with obsession over ROI not vanity metrics.",
       "features": [
         "Search Engine Optimization (SEO)",
         "Google & Meta Ads Management",
@@ -101,51 +150,8 @@
       "deliveryTime": "Monthly Retainer",
       "startingPrice": "Rs. 35,000/mah",
       "color": "#7C3AED",
-      "gradient": "linear-gradient(135deg, #2d1066 0%, #5b21b6 50%, #7C3AED 100%)"
-    },
-    {
-      "id": "social-media",
-      "icon": "Share2",
-      "title": "Social Media Management",
-      "shortDesc": "Your brand's social media should work as hard as you do. We create content, manage engagement, and grow your following — consistently.",
-      "description": "Inconsistent posting, dead comment sections, zero growth — sound familiar? That's what happens when social media isn't treated like a real channel. We take it off your plate completely. From strategy to content creation to community management, we handle it all so your brand stays top of mind with your audience every single day.",
-      "features": [
-        "Content Creation & Design",
-        "Instagram, Facebook, TikTok, LinkedIn",
-        "Community Management & Replies",
-        "Reels & Short-Form Video Content",
-        "Paid Social Campaigns",
-        "Influencer Outreach",
-        "Monthly Analytics Reports",
-        "Brand Voice Development"
-      ],
-      "technologies": ["Meta Business Suite", "Canva Pro", "Hootsuite", "Buffer", "Later", "Adobe Creative"],
-      "deliveryTime": "Monthly Retainer",
-      "startingPrice": "Rs. 25,000/mah",
-      "color": "#EC4899",
-      "gradient": "linear-gradient(135deg, #500030 0%, #9d174d 50%, #EC4899 100%)"
-    },
-    {
-      "id": "digital-growth",
-      "icon": "Rocket",
-      "title": "Digital Growth",
-      "shortDesc": "Growth isn't accidental. We analyze your data, find the gaps, and execute strategies that consistently move your numbers up.",
-      "description": "This isn't just marketing — it's a systematic, data-driven approach to scaling your entire digital presence. We combine SEO, conversion optimization, paid media, retention strategies, and product analytics into one unified growth engine. If you're serious about scaling, this is where to start.",
-      "features": [
-        "Full-Funnel Growth Strategy",
-        "A/B Testing & Experimentation",
-        "User Experience Optimization",
-        "Data Analytics & Attribution",
-        "Retention & Loyalty Programs",
-        "Referral Program Setup",
-        "Scaling & Automation Roadmap",
-        "Monthly Strategy Reviews"
-      ],
-      "technologies": ["Google Analytics 4", "Hotjar", "Mixpanel", "HubSpot", "Segment", "Optimizely", "Amplitude"],
-      "deliveryTime": "3–6 mah",
-      "startingPrice": "Rs. 50,000/mah",
-      "color": "#10B981",
-      "gradient": "linear-gradient(135deg, #003d2b 0%, #065f46 50%, #10B981 100%)"
+      "gradient": "linear-gradient(135deg, #2d1066 0%, #5b21b6 50%, #7C3AED 100%)",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"
     }
   ],
   "process": [
