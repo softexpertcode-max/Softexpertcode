@@ -52,7 +52,7 @@ const heroSlides = [
     line3: 'Win The Market',
     desc: 'Sleek iOS and Android apps built for seamless speed reliability and lasting engagement',
     image: '/images/hero/mobile-app.jpg',
-    accent: '#10B981',
+    accent: '#3B5BFF',
   },
   {
     tag: 'Custom Software Development',
@@ -61,7 +61,7 @@ const heroSlides = [
     line3: 'Exact Workflow',
     desc: 'Custom enterprise and SaaS platforms engineered to eliminate manual work and scale operations',
     image: '/images/hero/custom-software.jpg',
-    accent: '#3B5BFF',
+    accent: '#00D4FF',
   },
   {
     tag: 'AI & Automation',
@@ -70,7 +70,7 @@ const heroSlides = [
     line3: 'With Custom AI',
     desc: 'Intelligent chatbots and automated workflows that save your team hours every single day',
     image: '/images/hero/ai-automation.jpg',
-    accent: '#FFB347',
+    accent: '#3B5BFF',
   },
   {
     tag: 'UI/UX Design',
@@ -79,7 +79,7 @@ const heroSlides = [
     line3: 'Love To Click',
     desc: 'Intuitive high converting product designs and modern experiences that make your brand shine',
     image: '/images/hero/ui-ux.jpg',
-    accent: '#EC4899',
+    accent: '#00D4FF',
   },
   {
     tag: 'Digital Marketing',
@@ -88,7 +88,7 @@ const heroSlides = [
     line3: 'Multiply Your ROI',
     desc: 'Result driven SEO paid campaigns and growth strategies built to bring qualified leads daily',
     image: '/images/hero/digital-marketing.jpg',
-    accent: '#00D4FF',
+    accent: '#3B5BFF',
   },
 ];
 
@@ -135,7 +135,11 @@ export default function HomeClient() {
                 >
                   <h1 style={{ fontSize: 'clamp(34px, 4.2vw, 56px)', fontWeight: 900, color: 'white', lineHeight: '1.1', letterSpacing: '-1.5px', marginBottom: '20px' }}>
                     {currentSlide.line1}<br />
-                    <span style={{ color: currentSlide.accent }}>{currentSlide.line2}</span><br />
+                    <span style={{
+                      background: 'linear-gradient(135deg, #4D7CFF 0%, #00D4FF 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                    }}>{currentSlide.line2}</span><br />
                     {currentSlide.line3}
                   </h1>
 
@@ -147,10 +151,10 @@ export default function HomeClient() {
 
               {/* CTAs */}
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '28px' }}>
-                <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '50px', background: '#e2e8f0', color: '#0f172a', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 24px rgba(0,0,0,0.25)', transition: 'transform 0.2s' }}>
-                  Start a Project <ArrowRight size={17} />
+                <Link href="/contact" className="hero-btn-primary">
+                  Start a Project <ArrowRight size={17} className="hero-btn-arrow" />
                 </Link>
-                <Link href="/services" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', borderRadius: '50px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.25)', color: 'white', fontWeight: 600, fontSize: '15px', textDecoration: 'none', transition: 'background 0.2s' }}>
+                <Link href="/services" className="hero-btn-secondary">
                   Our Services
                 </Link>
               </div>
@@ -200,6 +204,54 @@ export default function HomeClient() {
         </motion.div>
 
         <style>{`
+          .hero-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            border: 1.5px solid transparent;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .hero-btn-primary:hover {
+            background: linear-gradient(135deg, #3B5BFF 0%, #00D4FF 100%);
+            color: #ffffff;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(0, 212, 255, 0.4), 0 4px 16px rgba(59, 91, 255, 0.45);
+          }
+          .hero-btn-arrow {
+            transition: transform 0.3s ease;
+          }
+          .hero-btn-primary:hover .hero-btn-arrow {
+            transform: translateX(4px);
+          }
+          .hero-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .hero-btn-secondary:hover {
+            background: linear-gradient(135deg, #3B5BFF 0%, #00D4FF 100%);
+            border-color: #00D4FF;
+            color: #ffffff;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(0, 212, 255, 0.35), 0 4px 16px rgba(59, 91, 255, 0.4);
+          }
           @media (max-width: 900px) {
             .hero-grid {
               grid-template-columns: 1fr !important;
