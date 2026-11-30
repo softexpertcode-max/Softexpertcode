@@ -363,15 +363,8 @@ export default function HomeClient() {
                         <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 500, marginBottom: '2px' }}>Starting from</div>
                         <div style={{ fontSize: '20px', fontWeight: 900, color: service.color }}>{service.startingPrice}</div>
                       </div>
-                      <Link href={`/services/${service.id}`} style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '8px',
-                        padding: '12px 24px', borderRadius: '50px', textDecoration: 'none',
-                        background: service.gradient, color: 'white',
-                        fontWeight: 700, fontSize: '14px',
-                        boxShadow: `0 4px 20px ${service.color}35`,
-                        transition: 'all 0.3s ease',
-                      }}>
-                        Learn More <ArrowRight size={15} />
+                      <Link href={`/services/${service.id}`} className="hero-btn-primary">
+                        Learn More <ArrowRight size={15} className="hero-btn-arrow" />
                       </Link>
                     </div>
                   </div>

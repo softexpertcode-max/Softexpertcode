@@ -102,8 +102,9 @@ export function Navbar() {
         }}>
           <div style={{
             width: '42px', height: '42px', borderRadius: '12px',
-            background: 'linear-gradient(135deg, rgba(59,91,255,0.28) 0%, rgba(0,212,255,0.18) 100%)',
-            border: '1px solid rgba(59,91,255,0.4)',
+            background: 'rgba(255, 255, 255, 0.92)',
+            border: '1px solid rgba(255, 255, 255, 0.98)',
+            boxShadow: '0 2px 12px rgba(255, 255, 255, 0.16)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             overflow: 'hidden',
           }}>
@@ -149,7 +150,7 @@ export function Navbar() {
               Company
             </Link>
 
-            {/* Solutions MEGA-MENU */}
+            {/* Services MEGA-MENU */}
             <div
               style={{ position: 'relative' }}
               onMouseEnter={() => openWithDelay('solutions')}
@@ -163,7 +164,7 @@ export function Navbar() {
                 fontWeight: isActive('/services') ? 600 : 500,
                 fontSize: '15px', transition: 'color 0.2s ease', borderRadius: '8px',
               }}>
-                Solutions
+                Services
                 <ChevronDown size={15} style={{
                   transition: 'transform 0.2s ease',
                   transform: openMenu === 'solutions' ? 'rotate(180deg)' : 'rotate(0)',
@@ -195,7 +196,7 @@ export function Navbar() {
                       padding: '20px 32px 12px',
                       borderBottom: '1px solid rgba(255,255,255,0.08)',
                     }}>
-                      <div style={{ color: '#10B981', fontWeight: 700, fontSize: '13px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Our Solutions</div>
+                      <div style={{ color: '#10B981', fontWeight: 700, fontSize: '13px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Our Services</div>
                       <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', marginTop: '2px' }}>
                         Building the future, one project at a time
                       </div>
@@ -233,7 +234,7 @@ export function Navbar() {
                       {/* Center: Services list */}
                       <div style={{ flex: 1, padding: '20px 24px', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', alignContent: 'start' }}>
                         <div style={{ gridColumn: '1/-1', color: '#10B981', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
-                          Solutions
+                          Services
                         </div>
                         {activeCatServices.map(svc => {
                           const Icon = svc.icon;
@@ -373,18 +374,10 @@ export function Navbar() {
           </div>
 
           {/* Contact Us pill */}
-          <Link href="/contact" style={{
-            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            padding: '10px 26px', borderRadius: '50px', textDecoration: 'none',
-            background: isActive('/contact') ? '#ffffff' : 'transparent',
-            border: '1.5px solid rgba(255,255,255,0.88)',
-            color: isActive('/contact') ? '#080c1c' : '#ffffff',
-            fontWeight: 600, fontSize: '14px',
-            transition: 'all 0.25s ease',
-          }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; (e.currentTarget as HTMLElement).style.color = '#080c1c'; }}
-            onMouseLeave={e => { if (!isActive('/contact')) { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#ffffff'; } }}
-          >
+          <Link href="/contact" className="nav-contact-btn" style={{
+            background: isActive('/contact') ? 'linear-gradient(135deg, #3B5BFF 0%, #00D4FF 100%)' : undefined,
+            borderColor: isActive('/contact') ? '#00D4FF' : undefined,
+          }}>
             Contact Us
           </Link>
         </div>
@@ -420,8 +413,8 @@ export function Navbar() {
           <Link href="/" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/') ? '#10B981' : '#ffffff', textDecoration: 'none', fontWeight: isActive('/') ? 700 : 500, fontSize: '15px', marginBottom: '2px' }}>Home</Link>
           <Link href="/about" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/about') ? '#10B981' : '#ffffff', textDecoration: 'none', fontWeight: isActive('/about') ? 700 : 500, fontSize: '15px', marginBottom: '2px' }}>Company</Link>
 
-          {/* Solutions mobile */}
-          <div style={{ padding: '12px 14px', color: '#10B981', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Solutions</div>
+          {/* Services mobile */}
+          <div style={{ padding: '12px 14px', color: '#10B981', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Services</div>
           <div style={{ paddingLeft: '14px', marginBottom: '6px' }}>
             {solutionsCategories.flatMap(c => c.services).map(svc => (
               <Link key={svc.href} href={svc.href} style={{ display: 'block', padding: '9px 14px', color: isActive(svc.href) ? '#10B981' : 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '14px', borderRadius: '8px', marginBottom: '2px' }}>
@@ -454,6 +447,27 @@ export function Navbar() {
       )}
 
       <style>{`
+        .nav-contact-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 26px;
+          border-radius: 50px;
+          text-decoration: none;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1.5px solid rgba(255, 255, 255, 0.35);
+          color: #ffffff;
+          font-weight: 600;
+          font-size: 14px;
+          transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-contact-btn:hover {
+          background: linear-gradient(135deg, #3B5BFF 0%, #00D4FF 100%);
+          border-color: #00D4FF;
+          color: #ffffff;
+          transform: translateY(-2px) scale(1.03);
+          box-shadow: 0 10px 28px rgba(0, 212, 255, 0.38), 0 4px 14px rgba(59, 91, 255, 0.42);
+        }
         @media (max-width: 1050px) {
           .sec-desktop-nav { display: none !important; }
           .sec-hamburger { display: flex !important; }
