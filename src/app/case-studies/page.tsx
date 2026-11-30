@@ -144,12 +144,12 @@ export default function CaseStudiesPage() {
           pointerEvents: 'none',
         }} />
         <div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-          <div style={{
+          <div className="pill-badge" style={{
             display: 'inline-flex', padding: '6px 18px', borderRadius: '50px',
-            background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)',
+            background: 'rgba(59,91,255,0.1)', border: '1px solid rgba(59,91,255,0.3)',
             marginBottom: '24px',
           }}>
-            <span style={{ color: '#10B981', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <span style={{ color: '#00D4FF', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
               Real Work Real Results
             </span>
           </div>
@@ -295,13 +295,7 @@ export default function CaseStudiesPage() {
             <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '17px', marginBottom: '32px', maxWidth: '480px', margin: '0 auto 32px' }}>
               Tell us about your project and let us show you what we can build together
             </p>
-            <Link href="/contact" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '10px',
-              padding: '16px 40px', borderRadius: '50px', textDecoration: 'none',
-              background: 'linear-gradient(135deg, #10B981, #3B5BFF)',
-              color: '#ffffff', fontWeight: 700, fontSize: '16px',
-              boxShadow: '0 12px 40px rgba(16,185,129,0.3)',
-            }}>
+            <Link href="/contact" className="btn-primary">
               Start Your Project <ArrowRight size={18} />
             </Link>
           </div>

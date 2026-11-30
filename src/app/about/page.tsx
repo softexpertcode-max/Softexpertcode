@@ -21,7 +21,7 @@ export default function AboutPage() {
       <section style={{ padding: '140px 0 80px', background: 'linear-gradient(135deg, #060b18 0%, #0d1a3a 100%)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: '30%', right: '10%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(59,91,255,0.1) 0%, transparent 70%)', borderRadius: '50%' }} />
         <div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-          <div style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.1)', border: '1px solid rgba(59,91,255,0.3)', marginBottom: '20px' }}>
+          <div className="pill-badge" style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.1)', border: '1px solid rgba(59,91,255,0.3)', marginBottom: '20px' }}>
             <span style={{ color: '#00D4FF', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Our Story</span>
           </div>
           <h1 style={{ fontSize: 'clamp(36px, 6vw, 72px)', fontWeight: 900, color: 'white', marginBottom: '20px', letterSpacing: '-2px', lineHeight: 1.1 }}>
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px', alignItems: 'center' }}>
             <div>
-              <div style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.08)', border: '1px solid rgba(59,91,255,0.15)', marginBottom: '16px' }}>
+              <div className="pill-badge" style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.08)', border: '1px solid rgba(59,91,255,0.15)', marginBottom: '16px' }}>
                 <span style={{ color: '#3B5BFF', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Our Mission</span>
               </div>
               <h2 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 800, marginBottom: '20px', lineHeight: 1.2, color: 'var(--foreground)' }}>
@@ -94,7 +94,7 @@ export default function AboutPage() {
       <section style={{ padding: '100px 0', background: '#050a14' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <div style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(255,179,71,0.1)', border: '1px solid rgba(255,179,71,0.2)', marginBottom: '16px' }}>
+            <div className="pill-badge" style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(255,179,71,0.1)', border: '1px solid rgba(255,179,71,0.2)', marginBottom: '16px' }}>
               <span style={{ color: '#FFB347', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Our Core Values</span>
             </div>
             <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 800, color: 'white' }}>
@@ -119,7 +119,7 @@ export default function AboutPage() {
       <section style={{ padding: '100px 0', background: 'var(--background)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <div style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.08)', border: '1px solid rgba(59,91,255,0.15)', marginBottom: '16px' }}>
+            <div className="pill-badge" style={{ display: 'inline-flex', padding: '6px 16px', borderRadius: '50px', background: 'rgba(59,91,255,0.08)', border: '1px solid rgba(59,91,255,0.15)', marginBottom: '16px' }}>
               <span style={{ color: '#3B5BFF', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Our People</span>
             </div>
             <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 800, color: 'var(--foreground)' }}>

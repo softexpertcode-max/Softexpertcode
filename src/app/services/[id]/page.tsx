@@ -295,7 +295,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ id: st
             {/* Left: Text */}
             <div>
               {/* Category badge */}
-              <div style={{
+              <div className="pill-badge" style={{
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
                 padding: '6px 14px', borderRadius: '50px', marginBottom: '20px',
                 background: `${service.color}15`, border: `1px solid ${service.color}30`,
@@ -333,17 +333,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ id: st
 
               {/* CTA Buttons */}
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <Link href="/contact" style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  padding: '14px 32px', borderRadius: '50px', textDecoration: 'none',
-                  background: `linear-gradient(135deg, ${service.color}, #00D4FF)`,
-                  color: '#ffffff', fontWeight: 700, fontSize: '15px',
-                  boxShadow: `0 10px 35px ${service.color}40`,
-                  transition: 'transform 0.2s, box-shadow 0.2s',
-                }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'; (e.currentTarget as HTMLElement).style.boxShadow = `0 16px 50px ${service.color}50`; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.boxShadow = `0 10px 35px ${service.color}40`; }}
-                >
+                <Link href="/contact" className="btn-primary">
                   Get a Free Quote <ArrowRight size={16} />
                 </Link>
                 <a href="https://wa.me/923154863847" target="_blank" rel="noopener noreferrer" style={{

@@ -70,12 +70,12 @@ export default function BlogPage() {
         position: 'relative', overflow: 'hidden',
       }}>
         <div className="container" style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          <div style={{
+          <div className="pill-badge" style={{
             display: 'inline-flex', padding: '6px 18px', borderRadius: '50px',
-            background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)',
+            background: 'rgba(59,91,255,0.1)', border: '1px solid rgba(59,91,255,0.3)',
             marginBottom: '20px',
           }}>
-            <span style={{ color: '#10B981', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <span style={{ color: '#00D4FF', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
               Insights and Guides
             </span>
           </div>
@@ -140,12 +140,7 @@ export default function BlogPage() {
           <div style={{ marginTop: '72px', textAlign: 'center', padding: '56px 32px', borderRadius: '24px', background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.12)' }}>
             <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', fontWeight: 900, color: '#ffffff', marginBottom: '12px' }}>Have a project in mind?</h2>
             <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '16px', marginBottom: '28px' }}>Let&apos;s turn it into something great together</p>
-            <Link href="/contact" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '14px 36px', borderRadius: '50px', textDecoration: 'none',
-              background: 'linear-gradient(135deg, #10B981, #3B5BFF)',
-              color: '#ffffff', fontWeight: 700, fontSize: '15px',
-            }}>
+            <Link href="/contact" className="btn-primary">
               Start a Conversation <ArrowRight size={16} />
             </Link>
           </div>
