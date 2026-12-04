@@ -3,12 +3,21 @@
 import { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown, Lightbulb, Award, GitBranch } from 'lucide-react';
+import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown, Lightbulb, Award, GitBranch, Smartphone, Palette, Layers } from 'lucide-react';
 import contentData from '@/data/content.json';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties }>> = {
   Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket,
+};
+
+const offerIconMap: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>> = {
+  'web-development': Code2,
+  'mobile-app': Smartphone,
+  'custom-software': Layers,
+  'ai-automation': Bot,
+  'ui-ux-design': Palette,
+  'digital-marketing': TrendingUp,
 };
 
 const fadeUp = {
@@ -637,6 +646,166 @@ export default function HomeClient() {
             }
             .partner-btn-row {
               justify-content: center;
+            }
+          }
+        `}</style>
+      </section>
+
+      {/* ═══════════════ WHAT WE OFFER (3-COLUMN GRID) ═══════════════ */}
+      <section
+        id="what-we-offer"
+        style={{
+          position: 'relative',
+          padding: '88px 0 96px',
+          background:
+            'radial-gradient(circle at 50% 18%, rgba(67, 97, 238, 0.2) 0%, rgba(77, 217, 229, 0.08) 28%, transparent 55%), var(--bg)',
+          overflow: 'hidden',
+        }}
+      >
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{ textAlign: 'center', marginBottom: '64px' }}
+          >
+            <span className="offer-eyebrow">WHAT WE OFFER</span>
+            <h2 className="offer-heading">
+              Breaking The Barriers With
+              <br />
+              Latest Tech Solutions
+            </h2>
+          </motion.div>
+
+          <div className="offer-grid">
+            {services.map((service, idx) => {
+              const OfferIcon = offerIconMap[service.id] || Code2;
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="offer-item"
+                >
+                  <div className="offer-icon-wrap">
+                    <OfferIcon size={40} strokeWidth={1.4} className="offer-icon-svg" />
+                  </div>
+                  <div className="offer-body">
+                    <h3 className="offer-item-title">{service.title}</h3>
+                    <p className="offer-item-desc">{service.shortDesc}</p>
+                    <Link href={`/services/${service.id}`} className="offer-discover-link">
+                      <span>Discover now</span>
+                      <ArrowRight size={15} className="offer-discover-arrow" />
+                    </Link>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        <style>{`
+          .offer-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #4DD9E5;
+            margin-bottom: 12px;
+          }
+          .offer-heading {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.18;
+            letter-spacing: -1px;
+          }
+          .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 44px 36px;
+          }
+          .offer-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid transparent;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.3s ease,
+                        border-color 0.3s ease;
+          }
+          .offer-item:hover {
+            transform: translateY(-6px);
+            background: rgba(67, 97, 238, 0.08);
+            border-color: rgba(77, 217, 229, 0.25);
+          }
+          .offer-icon-wrap {
+            color: rgba(255, 255, 255, 0.85);
+            flex-shrink: 0;
+            padding-top: 2px;
+            transition: transform 0.3s ease, color 0.3s ease;
+          }
+          .offer-item:hover .offer-icon-wrap {
+            color: #4DD9E5;
+            transform: scale(1.1) rotate(-4deg);
+          }
+          .offer-item-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.3;
+          }
+          .offer-item-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.6;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .offer-discover-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4DD9E5;
+            text-decoration: none;
+            transition: color 0.25s ease, gap 0.25s ease;
+          }
+          .offer-discover-arrow {
+            transition: transform 0.25s ease;
+          }
+          .offer-discover-link:hover {
+            color: #FFB347;
+            gap: 10px;
+          }
+          .offer-discover-link:hover .offer-discover-arrow {
+            transform: translateX(4px);
+          }
+          @media (max-width: 960px) {
+            .offer-grid {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 32px 24px;
+            }
+          }
+          @media (max-width: 600px) {
+            .offer-grid {
+              grid-template-columns: 1fr;
+              gap: 24px;
             }
           }
         `}</style>
