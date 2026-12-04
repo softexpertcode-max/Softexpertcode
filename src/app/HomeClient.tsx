@@ -3,8 +3,9 @@
 import { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown, Lightbulb, Award, GitBranch, Smartphone, Palette, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown, Lightbulb, Award, GitBranch, Smartphone, Palette, Layers, ShoppingBag, Utensils, Building2, HeartPulse, GraduationCap, Cpu, Pause, Play } from 'lucide-react';
 import contentData from '@/data/content.json';
+import { projectCategories } from '@/data/projects';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties }>> = {
@@ -135,10 +136,21 @@ const heroSlides = [
   },
 ];
 
+const masteryIconMap: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; color?: string }>> = {
+  ecommerce: ShoppingBag,
+  restaurant: Utensils,
+  'real-estate': Building2,
+  healthcare: HeartPulse,
+  education: GraduationCap,
+  'saas-fintech': Cpu,
+};
+
 export default function HomeClient() {
   const { services } = contentData;
   const heroRef = useRef<HTMLElement>(null);
+  const masteryTrackRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
@@ -149,6 +161,30 @@ export default function HomeClient() {
     }, 7000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (isCarouselPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = setInterval(() => {
+      const track = masteryTrackRef.current;
+      if (!track) return;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 16;
+      if (atEnd) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: 320, behavior: 'smooth' });
+      }
+    }, 3600);
+    return () => clearInterval(timer);
+  }, [isCarouselPaused]);
+
+  const scrollMastery = (dir: -1 | 1) => {
+    const track = masteryTrackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: dir * 320, behavior: 'smooth' });
+  };
 
   const currentSlide = heroSlides[activeSlide];
 
@@ -1098,6 +1134,239 @@ export default function HomeClient() {
             .standout-card-projects { left: 0; top: 20px; }
             .standout-card-ratings { right: 0; top: 6px; }
             .standout-card-exp { right: 0; bottom: 8px; }
+          }
+        `}</style>
+      </section>
+
+      {/* ═══════════════ OUR TRUE MASTERY (CAROUSEL) ═══════════════ */}
+      <section
+        id="our-mastery"
+        style={{
+          position: 'relative',
+          padding: '92px 0 96px',
+          background:
+            'radial-gradient(circle at 50% 18%, rgba(67, 97, 238, 0.16) 0%, rgba(77, 217, 229, 0.06) 35%, transparent 65%), #060b18',
+          overflow: 'hidden',
+        }}
+      >
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{ textAlign: 'center', marginBottom: '20px' }}
+          >
+            <span className="mastery-eyebrow">OUR TRUE MASTERY</span>
+            <h2 className="mastery-heading">
+              Projects That Show Our
+              <br />
+              Excellence
+            </h2>
+          </motion.div>
+
+          {/* Controls */}
+          <div className="mastery-controls">
+            <button
+              type="button"
+              onClick={() => setIsCarouselPaused((p) => !p)}
+              aria-label={isCarouselPaused ? 'Play carousel' : 'Pause carousel'}
+              className="mastery-ctrl-btn mastery-pause-btn"
+              title={isCarouselPaused ? 'Play' : 'Pause'}
+            >
+              {isCarouselPaused ? <Play size={14} /> : <Pause size={14} />}
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollMastery(-1)}
+              aria-label="Previous projects"
+              className="mastery-ctrl-btn"
+            >
+              <ArrowLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollMastery(1)}
+              aria-label="Next projects"
+              className="mastery-ctrl-btn"
+            >
+              <ArrowRight size={16} />
+            </button>
+          </div>
+
+          {/* Horizontal Scroll-Snap Carousel */}
+          <div
+            ref={masteryTrackRef}
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+            className="mastery-track"
+          >
+            {projectCategories.map((cat, idx) => {
+              const Icon = masteryIconMap[cat.slug] || Code2;
+              return (
+                <motion.article
+                  key={cat.slug}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06 }}
+                  whileHover={{ y: -6 }}
+                  className="mastery-card"
+                >
+                  <div className="mastery-art-wrap">
+                    <div className="mastery-art-glow" />
+                    <div className="mastery-art-badge">
+                      <Icon size={44} strokeWidth={1.6} color="#4DD9E5" />
+                    </div>
+                  </div>
+                  <h3 className="mastery-card-title">{cat.title}</h3>
+                  <p className="mastery-card-desc">{cat.shortDesc}</p>
+                  <Link href={`/projects/${cat.slug}`} className="mastery-explore-btn">
+                    Explore
+                  </Link>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+
+        <style>{`
+          .mastery-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #4DD9E5;
+            margin-bottom: 10px;
+          }
+          .mastery-heading {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.16;
+            letter-spacing: -1px;
+          }
+          .mastery-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 20px;
+          }
+          .mastery-ctrl-btn {
+            width: 38px;
+            height: 34px;
+            border-radius: 6px;
+            border: none;
+            background: linear-gradient(135deg, #4361EE, #4DD9E5);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+          }
+          .mastery-ctrl-btn:hover {
+            transform: translateY(-2px);
+          }
+          .mastery-pause-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(77, 217, 229, 0.35);
+            color: #4DD9E5;
+          }
+          .mastery-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 8px 4px 18px;
+            scrollbar-width: none;
+          }
+          .mastery-track::-webkit-scrollbar {
+            display: none;
+          }
+          .mastery-card {
+            flex: 0 0 290px;
+            scroll-snap-align: start;
+            background: radial-gradient(circle at 50% 25%, rgba(67, 97, 238, 0.2) 0%, rgba(11, 22, 51, 0.92) 70%);
+            border: 1px solid rgba(77, 217, 229, 0.2);
+            border-radius: 16px;
+            padding: 32px 24px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+          }
+          .mastery-card:hover {
+            border-color: #4DD9E5;
+            box-shadow: 0 18px 44px rgba(67, 97, 238, 0.26);
+          }
+          .mastery-art-wrap {
+            position: relative;
+            width: 120px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+          }
+          .mastery-art-glow {
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(77, 217, 229, 0.25) 0%, rgba(67, 97, 238, 0.1) 60%, transparent 100%);
+            filter: blur(8px);
+          }
+          .mastery-art-badge {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            background: rgba(21, 32, 96, 0.72);
+            border: 1.5px solid rgba(77, 217, 229, 0.45);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+          }
+          .mastery-card:hover .mastery-art-badge {
+            transform: scale(1.08) rotate(-3deg);
+            border-color: #FFB347;
+          }
+          .mastery-card-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+          }
+          .mastery-card-desc {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 22px;
+            flex: 1;
+          }
+          .mastery-explore-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 26px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #4361EE 0%, #4DD9E5 100%);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(67, 97, 238, 0.32);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+          }
+          .mastery-explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(77, 217, 229, 0.42);
           }
         `}</style>
       </section>
