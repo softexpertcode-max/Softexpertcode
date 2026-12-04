@@ -8,7 +8,7 @@ import contentData from '@/data/content.json';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties }>> = {
-  Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket,
+  Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, CheckCircle2,
 };
 
 const offerIconMap: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>> = {
@@ -18,6 +18,7 @@ const offerIconMap: Record<string, React.ComponentType<{ size?: number; strokeWi
   'ai-automation': Bot,
   'ui-ux-design': Palette,
   'digital-marketing': TrendingUp,
+  'qa-testing': CheckCircle2,
 };
 
 const fadeUp = {

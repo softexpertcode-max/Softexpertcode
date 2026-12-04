@@ -5,13 +5,13 @@ import Link from 'next/link';
 import {
   ArrowLeft, ArrowRight, Check, Clock, Tag, ChevronRight,
   Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket,
-  Zap, Users, Award, MessageSquare,
+  Zap, Users, Award, MessageSquare, CheckCircle2,
 } from 'lucide-react';
 import contentData from '@/data/content.json';
 import { notFound } from 'next/navigation';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
-  Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket,
+  Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, CheckCircle2,
 };
 
 // Per-service rich data for Glaxit-style sections
@@ -243,6 +243,43 @@ const serviceExtras: Record<string, {
       { q: 'How long before I see results?', a: 'Paid ads (Google/Meta) start driving traffic in days. SEO takes 2-3 months to build momentum but delivers long-term, compounding results.' },
       { q: 'Is there a minimum contract length?', a: 'We recommend a minimum 3-month engagement for fair results, but we work month-to-month after that. No long lock-ins.' },
       { q: 'Do you work with small budgets?', a: 'Yes — we work with ad budgets starting from Rs. 20,000/month and scale as results grow. We\'re transparent about what\'s realistic.' },
+    ],
+  },
+  'qa-testing': {
+    heroTagline: 'Catch bugs before your users do — ship every release with complete confidence.',
+    whatWeDo: {
+      title: 'Comprehensive Manual & Automated QA',
+      desc: 'We test your web apps, mobile apps, and APIs end-to-end across real devices and browsers. From functional and regression testing to Playwright automation and load testing, we make sure your product is rock-solid.',
+      imageUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=80',
+    },
+    whyChooseUs: {
+      title: 'Why Businesses Trust Our QA Engineers',
+      points: [
+        'Full test coverage across web, iOS, Android & APIs',
+        'Automated E2E test suites with Playwright & Cypress',
+        'Detailed bug reports with steps, screenshots & videos',
+        'Performance, load & security vulnerability testing',
+        'Seamless CI/CD integration for every deployment',
+        'Dedicated QA lead aligned with your sprint cycle',
+      ],
+    },
+    process: [
+      { step: '01', title: 'Requirements & Audit', desc: 'We review your product specs, user flows, and high-risk areas to craft a complete test plan.' },
+      { step: '02', title: 'Test Case Design', desc: 'Structured test scenarios covering happy paths, edge cases, and negative flows.' },
+      { step: '03', title: 'Manual & Auto Testing', desc: 'Cross-browser, mobile device, API, and automated regression execution.' },
+      { step: '04', title: 'Bug Triage & Retest', desc: 'Clear priority-tagged reports for your devs, followed by rapid verification fixes.' },
+      { step: '05', title: 'Sign-Off & CI/CD', desc: 'Final release readiness report and automated checks running on every push.' },
+    ],
+    stats: [
+      { value: '99.9%', label: 'Crash-Free Releases' },
+      { value: '500+', label: 'Test Cases / App' },
+      { value: '1-4 wks', label: 'Turnaround Time' },
+      { value: 'Rs. 30K+', label: 'Starting Price' },
+    ],
+    faq: [
+      { q: 'Can you test an app built by another team?', a: 'Yes — we regularly audit and test existing web and mobile applications built by external teams or agencies.' },
+      { q: 'Do you provide automated testing?', a: 'Yes — we build maintainable E2E automation suites using Playwright or Cypress integrated into your GitHub CI/CD.' },
+      { q: 'How do you report bugs?', a: 'Every bug comes with clear reproduction steps, expected vs. actual results, severity level, and screen recordings.' },
     ],
   },
 };

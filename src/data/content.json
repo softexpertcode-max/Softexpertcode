@@ -152,6 +152,29 @@
       "color": "#7C3AED",
       "gradient": "linear-gradient(135deg, #2d1066 0%, #5b21b6 50%, #7C3AED 100%)",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"
+    },
+    {
+      "id": "qa-testing",
+      "icon": "CheckCircle2",
+      "title": "QA & Software Testing",
+      "shortDesc": "Ship bug-free products with confidence. We perform thorough manual, automated, performance, and security testing across web and mobile.",
+      "description": "Even great code needs rigorous verification before users touch it. Our QA engineers test every user flow, edge case, API endpoint, and device resolution to ensure your product launches fast, stable, and bug-free.",
+      "features": [
+        "Manual & Exploratory Testing",
+        "Automated E2E Testing (Playwright / Cypress)",
+        "API & Integration Testing",
+        "Cross-Browser & Device Testing",
+        "Performance & Load Testing",
+        "Security & Vulnerability Checks",
+        "Regression Test Suites",
+        "Detailed Bug Reports & CI/CD QA"
+      ],
+      "technologies": ["Playwright", "Cypress", "Selenium", "Postman", "Jest", "JMeter", "BrowserStack"],
+      "deliveryTime": "1–4 hafta",
+      "startingPrice": "Rs. 30,000",
+      "color": "#4DD9E5",
+      "gradient": "linear-gradient(135deg, #1b2a6b 0%, #4361EE 55%, #4DD9E5 100%)",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80"
     }
   ],
   "process": [

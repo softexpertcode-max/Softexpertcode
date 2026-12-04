@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { ChevronDown, X, Menu, Globe, Smartphone, Settings, Bot, Palette, TrendingUp, FileText, Mail, BookOpen } from 'lucide-react';
+import { ChevronDown, X, Menu, Globe, Smartphone, Settings, Bot, Palette, TrendingUp, FileText, Mail, BookOpen, CheckCircle2 } from 'lucide-react';
 
 // ── SOLUTIONS MEGA-MENU DATA ──
 const solutionsCategories = [
@@ -36,6 +36,13 @@ const solutionsCategories = [
     label: 'Digital Marketing',
     services: [
       { label: 'Digital Marketing', desc: 'Data-backed marketing that converts', href: '/services/digital-marketing', icon: TrendingUp },
+    ],
+  },
+  {
+    key: 'QUALITY ASSURANCE',
+    label: 'Quality Assurance',
+    services: [
+      { label: 'QA & Software Testing', desc: 'Bug-free releases with manual & automated QA', href: '/services/qa-testing', icon: CheckCircle2 },
     ],
   },
 ];
