@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown } from 'lucide-react';
+import { ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown, Lightbulb, Award, GitBranch } from 'lucide-react';
 import contentData from '@/data/content.json';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 
@@ -34,6 +34,26 @@ const whyUs = [
   "Pakistan-based team, global standards",
   "NDA & IP ownership guaranteed",
 ];
+
+const partnerPillars = [
+  {
+    title: 'Our Vision',
+    desc: 'We aim to be a trusted software agency providing custom solutions with advanced technologies.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Our Mission',
+    desc: 'We develop custom software solutions through expertise, strategy and the values that define a great software agency.',
+    icon: Award,
+  },
+  {
+    title: 'Our Approach',
+    desc: 'Your satisfaction drives our process with customized solutions, ensuring every project aligns perfectly.',
+    icon: GitBranch,
+  },
+];
+
+const teamBadges = ['SE', 'AK', 'MR', 'ZH', 'FN', 'UA', '+9'];
 
 const heroSlides = [
   {
@@ -256,6 +276,342 @@ export default function HomeClient() {
             .hero-grid {
               grid-template-columns: 1fr !important;
               gap: 32px !important;
+            }
+          }
+        `}</style>
+      </section>
+
+      {/* ═══════════════ STATS & WHY PARTNER WITH US ═══════════════ */}
+      <section
+        id="why-partner"
+        style={{
+          position: 'relative',
+          padding: '84px 0 96px',
+          background:
+            'radial-gradient(circle at 12% 65%, rgba(16, 185, 129, 0.14) 0%, transparent 45%), var(--bg)',
+          overflow: 'hidden',
+        }}
+      >
+        <div className="container">
+          {/* Top Stats & Team Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="partner-stats-bar"
+          >
+            <div className="partner-stats-group">
+              <div className="partner-stat-item">
+                <span className="partner-stat-label">Years of Experience</span>
+                <span className="partner-stat-value">3+</span>
+              </div>
+              <div className="partner-stat-item">
+                <span className="partner-stat-label">Projects Delivered</span>
+                <span className="partner-stat-value">100+</span>
+              </div>
+              <div className="partner-stat-item">
+                <span className="partner-stat-label">Happy Clients</span>
+                <span className="partner-stat-value">100%</span>
+              </div>
+            </div>
+
+            <div className="partner-team-wrap">
+              <span className="partner-team-title">OUR TEAM</span>
+              <div className="partner-team-avatars">
+                {teamBadges.map((initials, idx) => (
+                  <motion.div
+                    key={initials}
+                    whileHover={{ y: -6, scale: 1.12 }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 20 }}
+                    className={`partner-avatar ${idx === teamBadges.length - 1 ? 'partner-avatar-more' : ''}`}
+                    style={{
+                      borderColor: idx % 2 === 0 ? '#00D4FF' : '#10B981',
+                      zIndex: idx + 1,
+                    }}
+                  >
+                    {initials}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Two-Column Why Partner With Us */}
+          <div className="partner-two-col">
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="partner-left"
+            >
+              <span className="partner-eyebrow">WHY PARTNER WITH US?</span>
+              <h2 className="partner-title">
+                Best Software
+                <br />
+                Developers Team
+              </h2>
+              <p className="partner-desc">
+                Choose SoftExpert Code for high-quality, creative &amp; effective software services.
+                We have a passionate team of web &amp; mobile app developers, AI &amp; automation
+                engineers, UI/UX designers &amp; digital marketers that drive professional results.
+              </p>
+              <div className="partner-btn-row">
+                <Link href="/about" className="partner-btn-primary">
+                  Learn More
+                </Link>
+                <Link href="/contact" className="partner-btn-outline">
+                  Contact Us
+                </Link>
+              </div>
+            </motion.div>
+
+            <div className="partner-right">
+              {partnerPillars.map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <motion.div
+                    key={pillar.title}
+                    initial={{ opacity: 0, x: 40, scale: 0.97 }}
+                    whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: idx * 0.12,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ x: -6, y: -3 }}
+                    className="partner-pillar-card"
+                  >
+                    <div className="partner-pillar-icon">
+                      <Icon size={26} color="#ffffff" />
+                    </div>
+                    <div>
+                      <h3 className="partner-pillar-title">{pillar.title}</h3>
+                      <p className="partner-pillar-desc">{pillar.desc}</p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <style>{`
+          .partner-stats-bar {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+          }
+          .partner-stats-group {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+          }
+          .partner-stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+          }
+          .partner-stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+          }
+          .partner-stat-value {
+            font-size: clamp(28px, 3vw, 38px);
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -1px;
+            line-height: 1.1;
+          }
+          .partner-team-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+          }
+          .partner-team-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            color: #10B981;
+            text-transform: uppercase;
+          }
+          .partner-team-avatars {
+            display: flex;
+            align-items: center;
+          }
+          .partner-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #152060, #1e3a8a);
+            border: 2.5px solid #00D4FF;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            margin-left: -10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            cursor: default;
+          }
+          .partner-avatar:first-child {
+            margin-left: 0;
+          }
+          .partner-avatar-more {
+            background: linear-gradient(135deg, #10B981, #059669);
+          }
+          .partner-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 56px;
+            align-items: center;
+          }
+          .partner-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #10B981;
+            margin-bottom: 12px;
+          }
+          .partner-title {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+          }
+          .partner-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.75;
+            max-width: 480px;
+            margin-bottom: 30px;
+          }
+          .partner-btn-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+          }
+          .partner-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 32px;
+            border-radius: 100px;
+            background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+          }
+          .partner-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+          }
+          .partner-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            border-radius: 100px;
+            background: transparent;
+            border: 1.5px solid rgba(16, 185, 129, 0.55);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+          }
+          .partner-btn-outline:hover {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: #10B981;
+            transform: translateY(-2px);
+          }
+          .partner-right {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+          }
+          .partner-pillar-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 24px 28px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: box-shadow 0.3s ease;
+          }
+          .partner-pillar-card:hover {
+            box-shadow: 0 18px 42px rgba(16, 185, 129, 0.35);
+          }
+          .partner-pillar-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+          }
+          .partner-pillar-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #ffffff;
+          }
+          .partner-pillar-desc {
+            font-size: 14px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.92);
+          }
+          @media (max-width: 900px) {
+            .partner-stats-bar {
+              padding: 24px 20px;
+              justify-content: center;
+              text-align: center;
+            }
+            .partner-stats-group {
+              justify-content: center;
+              gap: 28px;
+            }
+            .partner-two-col {
+              grid-template-columns: 1fr;
+              gap: 40px;
+            }
+            .partner-left {
+              text-align: center;
+            }
+            .partner-desc {
+              margin: 0 auto 28px;
+            }
+            .partner-btn-row {
+              justify-content: center;
             }
           }
         `}</style>
