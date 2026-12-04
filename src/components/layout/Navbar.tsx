@@ -111,8 +111,10 @@ export function Navbar() {
             <Image src="/logo.png" alt="SoftExpertCode" width={30} height={30} style={{ objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
-            <span style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.4px' }}>
-              SoftExpertCode
+            <span style={{ fontSize: '16px', fontWeight: 800, letterSpacing: '-0.4px' }}>
+              <span style={{ color: '#4361EE' }}>Soft</span>
+              <span style={{ color: '#FFB347' }}>Expert</span>
+              <span style={{ color: '#4DD9E5' }}>Code</span>
             </span>
             <span style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#00D4FF' }}>
               Software Solutions

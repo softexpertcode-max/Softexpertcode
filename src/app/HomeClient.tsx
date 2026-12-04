@@ -53,7 +53,20 @@ const partnerPillars = [
   },
 ];
 
-const teamBadges = ['SE', 'AK', 'MR', 'ZH', 'FN', 'UA', '+9'];
+const teamMembers = [
+  {
+    role: 'Men',
+    ring: '#4361EE',
+    bg: 'linear-gradient(135deg, #1b2a6b, #4361EE)',
+    type: 'man',
+  },
+  {
+    role: 'Women',
+    ring: '#FFB347',
+    bg: 'linear-gradient(135deg, #1b2a6b, #00A8CC)',
+    type: 'woman',
+  },
+];
 
 const heroSlides = [
   {
@@ -288,7 +301,7 @@ export default function HomeClient() {
           position: 'relative',
           padding: '84px 0 96px',
           background:
-            'radial-gradient(circle at 12% 65%, rgba(16, 185, 129, 0.14) 0%, transparent 45%), var(--bg)',
+            'radial-gradient(circle at 12% 65%, rgba(67, 97, 238, 0.2) 0%, transparent 45%), radial-gradient(circle at 85% 25%, rgba(77, 217, 229, 0.1) 0%, transparent 40%), var(--bg)',
           overflow: 'hidden',
         }}
       >
@@ -319,18 +332,31 @@ export default function HomeClient() {
             <div className="partner-team-wrap">
               <span className="partner-team-title">OUR TEAM</span>
               <div className="partner-team-avatars">
-                {teamBadges.map((initials, idx) => (
+                {teamMembers.map((member, idx) => (
                   <motion.div
-                    key={initials}
+                    key={member.role}
                     whileHover={{ y: -6, scale: 1.12 }}
                     transition={{ type: 'spring', stiffness: 360, damping: 20 }}
-                    className={`partner-avatar ${idx === teamBadges.length - 1 ? 'partner-avatar-more' : ''}`}
+                    className="partner-avatar"
+                    title={member.role}
                     style={{
-                      borderColor: idx % 2 === 0 ? '#00D4FF' : '#10B981',
+                      background: member.bg,
+                      borderColor: member.ring,
                       zIndex: idx + 1,
                     }}
                   >
-                    {initials}
+                    {member.type === 'man' ? (
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Male team member">
+                        <circle cx="12" cy="8" r="4" fill="#ffffff" />
+                        <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" fill="#ffffff" />
+                      </svg>
+                    ) : (
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Female team member">
+                        <path d="M7.5 9.5C7.5 6.4 9.5 4.2 12 4.2s4.5 2.2 4.5 5.3v2.2c0 .6-.4 1-.9 1h-7.2c-.5 0-.9-.4-.9-1V9.5z" fill="#FFB347" opacity="0.9" />
+                        <circle cx="12" cy="8.5" r="3.6" fill="#ffffff" />
+                        <path d="M5.5 20c.3-3.4 3-5.8 6.5-5.8s6.2 2.4 6.5 5.8" fill="#ffffff" />
+                      </svg>
+                    )}
                   </motion.div>
                 ))}
               </div>
@@ -447,7 +473,7 @@ export default function HomeClient() {
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 1.3px;
-            color: #10B981;
+            color: #4DD9E5;
             text-transform: uppercase;
           }
           .partner-team-avatars {
@@ -455,11 +481,11 @@ export default function HomeClient() {
             align-items: center;
           }
           .partner-avatar {
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #152060, #1e3a8a);
-            border: 2.5px solid #00D4FF;
+            background: linear-gradient(135deg, #152060, #4361EE);
+            border: 2.5px solid #4DD9E5;
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -473,9 +499,6 @@ export default function HomeClient() {
           .partner-avatar:first-child {
             margin-left: 0;
           }
-          .partner-avatar-more {
-            background: linear-gradient(135deg, #10B981, #059669);
-          }
           .partner-two-col {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
@@ -488,7 +511,7 @@ export default function HomeClient() {
             font-weight: 700;
             letter-spacing: 1.4px;
             text-transform: uppercase;
-            color: #10B981;
+            color: #4DD9E5;
             margin-bottom: 12px;
           }
           .partner-title {
@@ -518,17 +541,17 @@ export default function HomeClient() {
             justify-content: center;
             padding: 13px 32px;
             border-radius: 100px;
-            background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+            background: linear-gradient(135deg, #4361EE 0%, #4DD9E5 100%);
             color: #ffffff;
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 8px 24px rgba(67, 97, 238, 0.4);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
           }
           .partner-btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 12px 30px rgba(77, 217, 229, 0.45);
           }
           .partner-btn-outline {
             display: inline-flex;
@@ -537,7 +560,7 @@ export default function HomeClient() {
             padding: 12px 30px;
             border-radius: 100px;
             background: transparent;
-            border: 1.5px solid rgba(16, 185, 129, 0.55);
+            border: 1.5px solid rgba(77, 217, 229, 0.55);
             color: #ffffff;
             font-size: 14px;
             font-weight: 600;
@@ -545,8 +568,8 @@ export default function HomeClient() {
             transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
           }
           .partner-btn-outline:hover {
-            background: rgba(16, 185, 129, 0.14);
-            border-color: #10B981;
+            background: rgba(67, 97, 238, 0.2);
+            border-color: #FFB347;
             transform: translateY(-2px);
           }
           .partner-right {
@@ -560,20 +583,22 @@ export default function HomeClient() {
             gap: 20px;
             padding: 24px 28px;
             border-radius: 16px;
-            background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+            background: linear-gradient(135deg, #4361EE 0%, #2743C7 55%, #00A8CC 100%);
             color: #ffffff;
-            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            transition: box-shadow 0.3s ease;
+            box-shadow: 0 12px 32px rgba(67, 97, 238, 0.28);
+            border: 1px solid rgba(77, 217, 229, 0.35);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
           }
           .partner-pillar-card:hover {
-            box-shadow: 0 18px 42px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 18px 42px rgba(77, 217, 229, 0.32);
+            border-color: #FFB347;
           }
           .partner-pillar-icon {
             width: 54px;
             height: 54px;
             border-radius: 14px;
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 179, 71, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
