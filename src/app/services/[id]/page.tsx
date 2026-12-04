@@ -846,56 +846,60 @@ export default function ServiceDetailPage({
         .svc-collage-wrap {
           position: relative;
           width: 100%;
-          max-width: 440px;
-          height: 390px;
+          max-width: 460px;
+          height: 460px;
           margin: 0 auto;
         }
         .svc-collage-main {
-          width: 280px;
-          height: 290px;
-          border-radius: 22px;
+          width: 345px;
+          height: 365px;
+          border-radius: 26px;
           overflow: hidden;
-          border: 2px solid rgba(77, 217, 229, 0.4);
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+          border: 2px solid rgba(77, 217, 229, 0.45);
+          box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
         }
         .svc-collage-sub-wrap {
           position: absolute;
-          right: 8px;
+          right: 0;
           bottom: 0;
-          width: 224px;
-          height: 192px;
+          width: 248px;
+          height: 230px;
           padding: 4px;
+          border-radius: 22px;
           background: linear-gradient(135deg, #4DD9E5 0%, #4361EE 100%);
-          clip-path: polygon(18% 0, 100% 0, 100% 82%, 82% 100%, 0 100%, 0 18%);
-          box-shadow: 0 18px 44px rgba(67, 97, 238, 0.35);
+          clip-path: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%);
+          box-shadow: 0 20px 48px rgba(67, 97, 238, 0.35);
+          z-index: 4;
         }
         .svc-collage-sub {
           width: 100%;
           height: 100%;
+          border-radius: 18px;
           overflow: hidden;
-          clip-path: polygon(18% 0, 100% 0, 100% 82%, 82% 100%, 0 100%, 0 18%);
+          clip-path: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%);
           background: #0d1b3e;
         }
         .svc-collage-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center;
           display: block;
         }
         .svc-collage-stamp {
           position: absolute;
           top: 6px;
-          right: 42px;
-          width: 104px;
-          height: 104px;
+          right: 68px;
+          width: 108px;
+          height: 108px;
           border-radius: 50%;
           background: #060b18;
           border: 1.5px solid #4DD9E5;
-          box-shadow: 0 0 0 10px #060b18;
+          box-shadow: 0 0 0 12px #060b18;
           display: flex;
           align-items: center;
           justify-content: center;
-          z-index: 3;
+          z-index: 5;
         }
         .svc-eyebrow {
           display: inline-block;
@@ -1088,15 +1092,21 @@ export default function ServiceDetailPage({
             grid-template-columns: 1fr;
           }
           .svc-collage-wrap {
-            height: 340px;
+            max-width: 340px;
+            height: 360px;
           }
           .svc-collage-main {
-            width: 230px;
-            height: 240px;
+            width: 260px;
+            height: 275px;
           }
           .svc-collage-sub-wrap {
             width: 185px;
-            height: 158px;
+            height: 172px;
+          }
+          .svc-collage-stamp {
+            right: 34px;
+            width: 88px;
+            height: 88px;
           }
         }
       `}</style>
