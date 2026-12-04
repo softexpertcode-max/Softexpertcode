@@ -812,6 +812,296 @@ export default function HomeClient() {
         `}</style>
       </section>
 
+      {/* ═══════════════ WHERE WE STAND OUT ═══════════════ */}
+      <section
+        id="where-we-stand-out"
+        style={{
+          position: 'relative',
+          padding: '88px 0',
+          background: 'linear-gradient(135deg, #1E36A8 0%, #4361EE 52%, #00A8CC 100%)',
+          overflow: 'hidden',
+        }}
+      >
+        <div className="container">
+          <div className="standout-grid">
+            {/* Left Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -36 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="standout-left"
+            >
+              <span className="standout-eyebrow">WHERE WE STAND OUT</span>
+              <h2 className="standout-heading">
+                Globally Reliable Software Agency
+              </h2>
+              <p className="standout-desc">
+                As a top-rated software agency, we develop innovative solutions due to an
+                advanced technology-driven approach. We practice &amp; follow the latest
+                technology trends to provide a reliable, best-suited solution to our customers.
+              </p>
+
+              <div className="standout-tech-grid">
+                {['Next.js', 'React JS', 'Node.js', 'TypeScript', 'Python', 'Flutter'].map((tech, idx) => (
+                  <motion.span
+                    key={tech}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: idx * 0.06 }}
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    className="standout-tech-pill"
+                  >
+                    {tech}
+                  </motion.span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Right Character + Floating Cards */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="standout-right"
+            >
+              <div className="standout-circle-wrap">
+                <div className="standout-circle-ring">
+                  <img
+                    src="/images/standout-dev.jpg"
+                    alt="SoftExpertCode Lead Developer"
+                    className="standout-character-img"
+                  />
+                </div>
+
+                {/* Floating Card 1: Projects */}
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="standout-float-card standout-card-projects"
+                >
+                  <div className="standout-card-icon" style={{ background: 'linear-gradient(135deg, #4361EE, #4DD9E5)' }}>
+                    <Briefcase size={20} color="#ffffff" />
+                  </div>
+                  <div>
+                    <div className="standout-card-num">100+</div>
+                    <div className="standout-card-label">Projects</div>
+                  </div>
+                </motion.div>
+
+                {/* Floating Card 2: Ratings */}
+                <motion.div
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 3.8, delay: 0.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="standout-float-card standout-card-ratings"
+                >
+                  <div className="standout-star-wrap">
+                    <Star size={28} fill="#FFB347" color="#FFB347" />
+                  </div>
+                  <div>
+                    <div className="standout-card-num">4.9</div>
+                    <div className="standout-card-label">Ratings</div>
+                  </div>
+                </motion.div>
+
+                {/* Floating Card 3: Experience */}
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 3.6, delay: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+                  className="standout-float-card standout-card-exp"
+                >
+                  <div className="standout-card-icon" style={{ background: 'linear-gradient(135deg, #00A8CC, #4361EE)' }}>
+                    <Users size={20} color="#ffffff" />
+                  </div>
+                  <div>
+                    <div className="standout-card-title">Our Experience</div>
+                    <div className="standout-card-label">3+ Years</div>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        <style>{`
+          .standout-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 48px;
+            align-items: center;
+          }
+          .standout-eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #FFB347;
+            margin-bottom: 12px;
+          }
+          .standout-heading {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+          }
+          .standout-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 28px;
+          }
+          .standout-tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 440px;
+          }
+          .standout-tech-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            cursor: default;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+          }
+          .standout-tech-pill:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #FFB347;
+          }
+          .standout-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+          .standout-circle-wrap {
+            position: relative;
+            width: 380px;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .standout-circle-ring {
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            border: 14px solid rgba(255, 255, 255, 0.92);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+            background: #2f50d8;
+          }
+          .standout-character-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+          }
+          .standout-float-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 12px 18px;
+            border-radius: 14px;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.24);
+            z-index: 3;
+          }
+          .standout-card-projects {
+            top: 42px;
+            left: -12px;
+          }
+          .standout-card-ratings {
+            top: 16px;
+            right: -8px;
+          }
+          .standout-card-exp {
+            bottom: 22px;
+            right: -6px;
+          }
+          .standout-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+          }
+          .standout-star-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .standout-card-num {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.1;
+          }
+          .standout-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.2;
+          }
+          .standout-card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+          }
+          @media (max-width: 960px) {
+            .standout-grid {
+              grid-template-columns: 1fr;
+              text-align: center;
+              gap: 52px;
+            }
+            .standout-desc {
+              margin: 0 auto 28px;
+            }
+            .standout-tech-grid {
+              margin: 0 auto;
+            }
+          }
+          @media (max-width: 500px) {
+            .standout-tech-grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .standout-circle-wrap {
+              width: 300px;
+            }
+            .standout-circle-ring {
+              width: 245px;
+              height: 245px;
+              border-width: 10px;
+            }
+            .standout-float-card {
+              padding: 9px 12px;
+              gap: 8px;
+            }
+            .standout-card-projects { left: 0; top: 20px; }
+            .standout-card-ratings { right: 0; top: 6px; }
+            .standout-card-exp { right: 0; bottom: 8px; }
+          }
+        `}</style>
+      </section>
+
       {/* ═══════════════ SERVICES ═══════════════ */}
       <section className="section" style={{ background: 'var(--bg)', padding: '100px 0' }}>
         <div className="container">
