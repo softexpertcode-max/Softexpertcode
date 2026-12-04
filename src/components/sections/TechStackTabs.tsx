@@ -1,66 +1,313 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-
-type TabKey = 'Frontend' | 'Backend' | 'Database' | 'Framework';
 
 interface TechItem {
   name: string;
   icon: string;
 }
 
-const techData: Record<TabKey, TechItem[]> = {
-  Frontend: [
-    { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
-    { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
-    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
-    { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-    { name: 'Vue.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg' },
-    { name: 'Svelte', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg' },
-    { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
-    { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
-    { name: 'Bootstrap', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg' },
-    { name: 'Redux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg' },
+interface TechTab {
+  label: string;
+  items: TechItem[];
+}
+
+const d = (path: string) =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}.svg`;
+
+const s = (slug: string, color = '4DD9E5') =>
+  `https://cdn.simpleicons.org/${slug}/${color}`;
+
+const serviceTechMap: Record<string, TechTab[]> = {
+  'web-development': [
+    {
+      label: 'Frontend',
+      items: [
+        { name: 'HTML5', icon: d('html5/html5-original') },
+        { name: 'CSS3', icon: d('css3/css3-original') },
+        { name: 'JavaScript', icon: d('javascript/javascript-original') },
+        { name: 'React', icon: d('react/react-original') },
+        { name: 'Vue.js', icon: d('vuejs/vuejs-original') },
+        { name: 'Svelte', icon: d('svelte/svelte-original') },
+        { name: 'TypeScript', icon: d('typescript/typescript-original') },
+        { name: 'Tailwind CSS', icon: d('tailwindcss/tailwindcss-original') },
+        { name: 'Bootstrap', icon: d('bootstrap/bootstrap-original') },
+        { name: 'Redux', icon: d('redux/redux-original') },
+      ],
+    },
+    {
+      label: 'Backend',
+      items: [
+        { name: 'Node.js', icon: d('nodejs/nodejs-original') },
+        { name: 'PHP', icon: d('php/php-original') },
+        { name: 'Java', icon: d('java/java-original') },
+        { name: 'Python', icon: d('python/python-original') },
+        { name: 'Rust', icon: d('rust/rust-original') },
+        { name: 'Go', icon: d('go/go-original') },
+      ],
+    },
+    {
+      label: 'Database',
+      items: [
+        { name: 'PostgreSQL', icon: d('postgresql/postgresql-original') },
+        { name: 'MongoDB', icon: d('mongodb/mongodb-original') },
+        { name: 'MySQL', icon: d('mysql/mysql-original') },
+        { name: 'Redis', icon: d('redis/redis-original') },
+        { name: 'Firebase', icon: d('firebase/firebase-original') },
+        { name: 'Supabase', icon: d('supabase/supabase-original') },
+      ],
+    },
+    {
+      label: 'Framework',
+      items: [
+        { name: 'Next.js', icon: d('nextjs/nextjs-original') },
+        { name: 'ASP.NET', icon: d('dotnetcore/dotnetcore-original') },
+        { name: 'Django', icon: d('django/django-plain') },
+        { name: 'Laravel', icon: d('laravel/laravel-original') },
+        { name: 'Express', icon: d('express/express-original') },
+        { name: 'Angular', icon: d('angular/angular-original') },
+        { name: 'FastAPI', icon: d('fastapi/fastapi-original') },
+      ],
+    },
   ],
-  Backend: [
-    { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-    { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' },
-    { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
-    { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-    { name: 'Rust', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg' },
-    { name: 'Kotlin', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg' },
-    { name: 'Swift', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg' },
-    { name: 'Go', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg' },
+  'mobile-app': [
+    {
+      label: 'Cross-Platform',
+      items: [
+        { name: 'React Native', icon: d('react/react-original') },
+        { name: 'Flutter', icon: d('flutter/flutter-original') },
+        { name: 'Dart', icon: d('dart/dart-original') },
+        { name: 'Expo', icon: s('expo', 'ffffff') },
+        { name: 'Ionic', icon: d('ionic/ionic-original') },
+        { name: 'TypeScript', icon: d('typescript/typescript-original') },
+      ],
+    },
+    {
+      label: 'Native iOS & Android',
+      items: [
+        { name: 'Swift', icon: d('swift/swift-original') },
+        { name: 'Kotlin', icon: d('kotlin/kotlin-original') },
+        { name: 'Java', icon: d('java/java-original') },
+        { name: 'Apple iOS', icon: d('apple/apple-original') },
+        { name: 'Android', icon: d('android/android-original') },
+      ],
+    },
+    {
+      label: 'Backend & Sync',
+      items: [
+        { name: 'Firebase', icon: d('firebase/firebase-original') },
+        { name: 'Supabase', icon: d('supabase/supabase-original') },
+        { name: 'Node.js', icon: d('nodejs/nodejs-original') },
+        { name: 'GraphQL', icon: d('graphql/graphql-plain') },
+        { name: 'MongoDB', icon: d('mongodb/mongodb-original') },
+      ],
+    },
+    {
+      label: 'Build & Tools',
+      items: [
+        { name: 'Xcode', icon: d('xcode/xcode-original') },
+        { name: 'Android Studio', icon: d('androidstudio/androidstudio-original') },
+        { name: 'Redux', icon: d('redux/redux-original') },
+        { name: 'Fastlane', icon: s('fastlane', '4DD9E5') },
+        { name: 'Figma', icon: d('figma/figma-original') },
+      ],
+    },
   ],
-  Database: [
-    { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
-    { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
-    { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
-    { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' },
-    { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
-    { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg' },
-    { name: 'SQLite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg' },
-    { name: 'GraphQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg' },
+  'custom-software': [
+    {
+      label: 'Core Stack',
+      items: [
+        { name: 'TypeScript', icon: d('typescript/typescript-original') },
+        { name: 'Next.js', icon: d('nextjs/nextjs-original') },
+        { name: 'React', icon: d('react/react-original') },
+        { name: 'Electron', icon: d('electron/electron-original') },
+        { name: 'GraphQL', icon: d('graphql/graphql-plain') },
+      ],
+    },
+    {
+      label: 'Backend',
+      items: [
+        { name: 'Node.js', icon: d('nodejs/nodejs-original') },
+        { name: 'Python', icon: d('python/python-original') },
+        { name: 'ASP.NET Core', icon: d('dotnetcore/dotnetcore-original') },
+        { name: 'Java', icon: d('java/java-original') },
+        { name: 'Go', icon: d('go/go-original') },
+      ],
+    },
+    {
+      label: 'Database',
+      items: [
+        { name: 'PostgreSQL', icon: d('postgresql/postgresql-original') },
+        { name: 'MongoDB', icon: d('mongodb/mongodb-original') },
+        { name: 'MySQL', icon: d('mysql/mysql-original') },
+        { name: 'Redis', icon: d('redis/redis-original') },
+        { name: 'SQLite', icon: d('sqlite/sqlite-original') },
+      ],
+    },
+    {
+      label: 'Cloud & DevOps',
+      items: [
+        { name: 'Docker', icon: d('docker/docker-original') },
+        { name: 'Kubernetes', icon: d('kubernetes/kubernetes-original') },
+        { name: 'AWS', icon: d('amazonwebservices/amazonwebservices-original-wordmark') },
+        { name: 'Nginx', icon: d('nginx/nginx-original') },
+        { name: 'GitHub Actions', icon: d('githubactions/githubactions-original') },
+      ],
+    },
   ],
-  Framework: [
-    { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
-    { name: 'ASP.NET', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg' },
-    { name: 'Django', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg' },
-    { name: 'Laravel', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg' },
-    { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
-    { name: 'Angular', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg' },
-    { name: 'Flask', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg' },
-    { name: 'FastAPI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg' },
-    { name: 'Spring', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg' },
-    { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg' },
+  'ai-automation': [
+    {
+      label: 'AI & LLMs',
+      items: [
+        { name: 'OpenAI', icon: s('openai', 'ffffff') },
+        { name: 'Python', icon: d('python/python-original') },
+        { name: 'LangChain', icon: s('langchain', '4DD9E5') },
+        { name: 'Hugging Face', icon: s('huggingface', 'FFB347') },
+        { name: 'PyTorch', icon: d('pytorch/pytorch-original') },
+        { name: 'TensorFlow', icon: d('tensorflow/tensorflow-original') },
+      ],
+    },
+    {
+      label: 'Automation',
+      items: [
+        { name: 'n8n', icon: s('n8n', 'FFB347') },
+        { name: 'Make', icon: s('make', '4DD9E5') },
+        { name: 'Zapier', icon: s('zapier', 'FF4F00') },
+        { name: 'Playwright', icon: d('playwright/playwright-original') },
+        { name: 'Selenium', icon: d('selenium/selenium-original') },
+      ],
+    },
+    {
+      label: 'APIs & Data',
+      items: [
+        { name: 'FastAPI', icon: d('fastapi/fastapi-original') },
+        { name: 'Node.js', icon: d('nodejs/nodejs-original') },
+        { name: 'PostgreSQL', icon: d('postgresql/postgresql-original') },
+        { name: 'Redis', icon: d('redis/redis-original') },
+        { name: 'MongoDB', icon: d('mongodb/mongodb-original') },
+      ],
+    },
+    {
+      label: 'Deployment',
+      items: [
+        { name: 'Docker', icon: d('docker/docker-original') },
+        { name: 'AWS', icon: d('amazonwebservices/amazonwebservices-original-wordmark') },
+        { name: 'Vercel', icon: s('vercel', 'ffffff') },
+        { name: 'WhatsApp API', icon: s('whatsapp', '25D366') },
+      ],
+    },
+  ],
+  'ui-ux-design': [
+    {
+      label: 'UI/UX Tools',
+      items: [
+        { name: 'Figma', icon: d('figma/figma-original') },
+        { name: 'Adobe XD', icon: d('xd/xd-original') },
+        { name: 'Sketch', icon: d('sketch/sketch-original') },
+        { name: 'Photoshop', icon: d('photoshop/photoshop-original') },
+        { name: 'Illustrator', icon: d('illustrator/illustrator-original') },
+      ],
+    },
+    {
+      label: 'Prototyping & 3D',
+      items: [
+        { name: 'Framer', icon: s('framer', 'ffffff') },
+        { name: 'After Effects', icon: d('aftereffects/aftereffects-original') },
+        { name: 'Blender', icon: d('blender/blender-original') },
+        { name: 'Canva', icon: d('canva/canva-original') },
+      ],
+    },
+    {
+      label: 'Design Systems',
+      items: [
+        { name: 'Storybook', icon: d('storybook/storybook-original') },
+        { name: 'Tailwind CSS', icon: d('tailwindcss/tailwindcss-original') },
+        { name: 'CSS3', icon: d('css3/css3-original') },
+        { name: 'HTML5', icon: d('html5/html5-original') },
+        { name: 'Notion', icon: d('notion/notion-original') },
+      ],
+    },
+  ],
+  'digital-marketing': [
+    {
+      label: 'SEO & Analytics',
+      items: [
+        { name: 'Google Analytics', icon: s('googleanalytics', 'FFB347') },
+        { name: 'Search Console', icon: s('googlesearchconsole', '4DD9E5') },
+        { name: 'SEMrush', icon: s('semrush', 'FF642D') },
+        { name: 'Tag Manager', icon: s('googletagmanager', '4361EE') },
+      ],
+    },
+    {
+      label: 'Paid Ads',
+      items: [
+        { name: 'Google Ads', icon: s('googleads', '4285F4') },
+        { name: 'Meta Ads', icon: s('meta', '0081FB') },
+        { name: 'Instagram', icon: s('instagram', 'E4405F') },
+        { name: 'YouTube Ads', icon: s('youtube', 'FF0000') },
+      ],
+    },
+    {
+      label: 'CRM & Email',
+      items: [
+        { name: 'Mailchimp', icon: s('mailchimp', 'FFE01B') },
+        { name: 'HubSpot', icon: s('hubspot', 'FF7A59') },
+        { name: 'WordPress', icon: d('wordpress/wordpress-plain') },
+        { name: 'Shopify', icon: s('shopify', '95BF47') },
+        { name: 'Canva', icon: d('canva/canva-original') },
+      ],
+    },
+  ],
+  'qa-testing': [
+    {
+      label: 'E2E Automation',
+      items: [
+        { name: 'Playwright', icon: d('playwright/playwright-original') },
+        { name: 'Cypress', icon: d('cypressio/cypressio-original') },
+        { name: 'Selenium', icon: d('selenium/selenium-original') },
+        { name: 'Appium', icon: s('appium', '4DD9E5') },
+      ],
+    },
+    {
+      label: 'API & Unit Testing',
+      items: [
+        { name: 'Postman', icon: d('postman/postman-original') },
+        { name: 'Jest', icon: d('jest/jest-plain') },
+        { name: 'Vitest', icon: d('vitest/vitest-original') },
+        { name: 'JMeter', icon: s('apachejmeter', 'D22128') },
+      ],
+    },
+    {
+      label: 'Devices & Browsers',
+      items: [
+        { name: 'BrowserStack', icon: s('browserstack', '4DD9E5') },
+        { name: 'Chrome DevTools', icon: d('chrome/chrome-original') },
+        { name: 'Android Studio', icon: d('androidstudio/androidstudio-original') },
+        { name: 'Xcode', icon: d('xcode/xcode-original') },
+      ],
+    },
+    {
+      label: 'CI/CD & Tracking',
+      items: [
+        { name: 'GitHub Actions', icon: d('githubactions/githubactions-original') },
+        { name: 'Jira', icon: d('jira/jira-original') },
+        { name: 'Sentry', icon: d('sentry/sentry-original') },
+        { name: 'Docker', icon: d('docker/docker-original') },
+      ],
+    },
   ],
 };
 
-const tabs: TabKey[] = ['Frontend', 'Backend', 'Database', 'Framework'];
+export function TechStackTabs({ serviceId }: { serviceId: string }) {
+  const tabs = serviceTechMap[serviceId] || serviceTechMap['web-development'];
+  const [activeIndex, setActiveIndex] = useState(0);
 
-export function TechStackTabs() {
-  const [activeTab, setActiveTab] = useState<TabKey>('Frontend');
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [serviceId]);
+
+  const currentTab = tabs[activeIndex] || tabs[0];
 
   return (
     <section
@@ -98,16 +345,16 @@ export function TechStackTabs() {
 
           {/* Tabs */}
           <div className="tech-tabs-row">
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab;
+            {tabs.map((tab, idx) => {
+              const isActive = idx === activeIndex;
               return (
                 <button
-                  key={tab}
+                  key={tab.label}
                   type="button"
-                  onClick={() => setActiveTab(tab)}
+                  onClick={() => setActiveIndex(idx)}
                   className={`tech-tab-btn ${isActive ? 'active' : ''}`}
                 >
-                  {tab}
+                  {tab.label}
                 </button>
               );
             })}
@@ -127,14 +374,14 @@ export function TechStackTabs() {
         {/* Icons Grid */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeTab}
+            key={`${serviceId}-${currentTab.label}`}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="tech-icons-grid"
           >
-            {techData[activeTab].map((item, idx) => (
+            {currentTab.items.map((item, idx) => (
               <motion.div
                 key={item.name}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -147,8 +394,8 @@ export function TechStackTabs() {
                 <img
                   src={item.icon}
                   alt={item.name}
-                  width={42}
-                  height={42}
+                  width={40}
+                  height={40}
                   style={{ objectFit: 'contain' }}
                 />
                 <span className="tech-icon-name">{item.name}</span>
@@ -196,8 +443,8 @@ export function TechStackTabs() {
           margin: 0 auto;
         }
         .tech-icon-tile {
-          width: 96px;
-          height: 96px;
+          width: 100px;
+          height: 100px;
           border-radius: 12px;
           background: rgba(255, 255, 255, 0.06);
           border: 1px solid rgba(77, 217, 229, 0.16);
@@ -216,8 +463,9 @@ export function TechStackTabs() {
         .tech-icon-name {
           font-size: 11px;
           font-weight: 600;
-          color: rgba(255, 255, 255, 0.78);
+          color: rgba(255, 255, 255, 0.8);
           text-align: center;
+          line-height: 1.2;
         }
       `}</style>
     </section>

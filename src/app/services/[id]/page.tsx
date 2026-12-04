@@ -542,16 +542,43 @@ export default function ServiceDetailPage({
               </div>
 
               <div className="svc-collage-stamp">
-                <span className="svc-stamp-ring">BEST AGENCY</span>
-                <ArrowUpRight size={18} color="#4DD9E5" />
+                <motion.svg
+                  viewBox="0 0 120 120"
+                  width="104"
+                  height="104"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+                  style={{ position: 'absolute', inset: 0 }}
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path
+                      id={`stampPath-${id}`}
+                      d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+                    />
+                  </defs>
+                  <text
+                    fill="#ffffff"
+                    fontSize="8.3"
+                    fontWeight="700"
+                    letterSpacing="2.1"
+                  >
+                    <textPath href={`#stampPath-${id}`} startOffset="0%">
+                      {`BEST ${service.title.toUpperCase()} COMPANY • `}
+                    </textPath>
+                  </text>
+                </motion.svg>
+                <ArrowUpRight size={22} color="#4DD9E5" style={{ position: 'relative', zIndex: 2 }} />
               </div>
 
-              <div className="svc-collage-sub">
-                <img
-                  src={extra.collageBottom}
-                  alt={`${service.title} team`}
-                  className="svc-collage-img"
-                />
+              <div className="svc-collage-sub-wrap">
+                <div className="svc-collage-sub">
+                  <img
+                    src={extra.collageBottom}
+                    alt={`${service.title} team`}
+                    className="svc-collage-img"
+                  />
+                </div>
               </div>
             </motion.div>
 
@@ -603,7 +630,7 @@ export default function ServiceDetailPage({
       </section>
 
       {/* ═══════════════ 3. TECHNOLOGIES WE WORK WITH ═══════════════ */}
-      <TechStackTabs />
+      <TechStackTabs serviceId={id} />
 
       {/* ═══════════════ 4. EXPERTISE SECTION ═══════════════ */}
       <section
@@ -831,16 +858,22 @@ export default function ServiceDetailPage({
           border: 2px solid rgba(77, 217, 229, 0.4);
           box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
         }
-        .svc-collage-sub {
+        .svc-collage-sub-wrap {
           position: absolute;
-          right: 12px;
+          right: 8px;
           bottom: 0;
-          width: 215px;
-          height: 180px;
-          border-radius: 18px;
-          overflow: hidden;
-          border: 3px solid #4DD9E5;
+          width: 224px;
+          height: 192px;
+          padding: 4px;
+          background: linear-gradient(135deg, #4DD9E5 0%, #4361EE 100%);
+          clip-path: polygon(18% 0, 100% 0, 100% 82%, 82% 100%, 0 100%, 0 18%);
           box-shadow: 0 18px 44px rgba(67, 97, 238, 0.35);
+        }
+        .svc-collage-sub {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          clip-path: polygon(18% 0, 100% 0, 100% 82%, 82% 100%, 0 100%, 0 18%);
           background: #0d1b3e;
         }
         .svc-collage-img {
@@ -851,25 +884,18 @@ export default function ServiceDetailPage({
         }
         .svc-collage-stamp {
           position: absolute;
-          top: 12px;
-          right: 48px;
-          width: 84px;
-          height: 84px;
+          top: 6px;
+          right: 42px;
+          width: 104px;
+          height: 104px;
           border-radius: 50%;
-          background: rgba(13, 27, 62, 0.92);
+          background: #060b18;
           border: 1.5px solid #4DD9E5;
+          box-shadow: 0 0 0 10px #060b18;
           display: flex;
-          flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 2px;
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-        }
-        .svc-stamp-ring {
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 0.8px;
-          color: #FFB347;
+          z-index: 3;
         }
         .svc-eyebrow {
           display: inline-block;
@@ -1068,9 +1094,9 @@ export default function ServiceDetailPage({
             width: 230px;
             height: 240px;
           }
-          .svc-collage-sub {
-            width: 175px;
-            height: 145px;
+          .svc-collage-sub-wrap {
+            width: 185px;
+            height: 158px;
           }
         }
       `}</style>
