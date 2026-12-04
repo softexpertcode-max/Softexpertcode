@@ -129,11 +129,11 @@ export function Navbar() {
             {/* Home */}
             <Link href="/" style={{
               padding: '8px 14px', textDecoration: 'none',
-              color: isActive('/') ? '#10B981' : '#ffffff',
+              color: isActive('/') ? '#4DD9E5' : '#ffffff',
               fontWeight: isActive('/') ? 600 : 500, fontSize: '15px',
               transition: 'color 0.2s ease', borderRadius: '8px',
             }}
-              onMouseEnter={e => { if (!isActive('/')) (e.currentTarget as HTMLElement).style.color = '#10B981'; }}
+              onMouseEnter={e => { if (!isActive('/')) (e.currentTarget as HTMLElement).style.color = '#4DD9E5'; }}
               onMouseLeave={e => { if (!isActive('/')) (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
             >
               Home
@@ -142,11 +142,11 @@ export function Navbar() {
             {/* Company */}
             <Link href="/about" style={{
               padding: '8px 14px', textDecoration: 'none',
-              color: isActive('/about') ? '#10B981' : '#ffffff',
+              color: isActive('/about') ? '#4DD9E5' : '#ffffff',
               fontWeight: isActive('/about') ? 600 : 500, fontSize: '15px',
               transition: 'color 0.2s ease', borderRadius: '8px',
             }}
-              onMouseEnter={e => { if (!isActive('/about')) (e.currentTarget as HTMLElement).style.color = '#10B981'; }}
+              onMouseEnter={e => { if (!isActive('/about')) (e.currentTarget as HTMLElement).style.color = '#4DD9E5'; }}
               onMouseLeave={e => { if (!isActive('/about')) (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
             >
               Company
@@ -162,7 +162,7 @@ export function Navbar() {
                 display: 'flex', alignItems: 'center', gap: '5px',
                 padding: '8px 14px', background: 'transparent', border: 'none',
                 cursor: 'pointer', fontFamily: 'inherit',
-                color: isActive('/services') ? '#10B981' : '#ffffff',
+                color: isActive('/services') ? '#4DD9E5' : '#ffffff',
                 fontWeight: isActive('/services') ? 600 : 500,
                 fontSize: '15px', transition: 'color 0.2s ease', borderRadius: '8px',
               }}>
@@ -198,7 +198,7 @@ export function Navbar() {
                       padding: '20px 32px 12px',
                       borderBottom: '1px solid rgba(255,255,255,0.08)',
                     }}>
-                      <div style={{ color: '#10B981', fontWeight: 700, fontSize: '13px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Our Services</div>
+                      <div style={{ color: '#4DD9E5', fontWeight: 700, fontSize: '13px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Our Services</div>
                       <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', marginTop: '2px' }}>
                         Building the future, one project at a time
                       </div>
@@ -219,9 +219,9 @@ export function Navbar() {
                             style={{
                               display: 'block', width: '100%', textAlign: 'left',
                               padding: '11px 16px', borderRadius: '10px',
-                              background: activeCat === cat.key ? '#10B981' : 'transparent',
+                              background: activeCat === cat.key ? 'linear-gradient(135deg, #4361EE, #4DD9E5)' : 'transparent',
                               border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-                              color: activeCat === cat.key ? '#000000' : 'rgba(255,255,255,0.65)',
+                              color: activeCat === cat.key ? '#ffffff' : 'rgba(255,255,255,0.65)',
                               fontWeight: activeCat === cat.key ? 700 : 500,
                               fontSize: '13px', letterSpacing: '0.5px',
                               textTransform: 'uppercase', marginBottom: '2px',
@@ -235,7 +235,7 @@ export function Navbar() {
 
                       {/* Center: Services list */}
                       <div style={{ flex: 1, padding: '20px 24px', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', alignContent: 'start' }}>
-                        <div style={{ gridColumn: '1/-1', color: '#10B981', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                        <div style={{ gridColumn: '1/-1', color: '#4DD9E5', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
                           Services
                         </div>
                         {activeCatServices.map(svc => {
@@ -246,19 +246,19 @@ export function Navbar() {
                                 display: 'flex', alignItems: 'flex-start', gap: '12px',
                                 padding: '14px 16px', borderRadius: '12px',
                                 textDecoration: 'none',
-                                background: isActive(svc.href) ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.03)',
-                                border: isActive(svc.href) ? '1px solid rgba(16,185,129,0.2)' : '1px solid transparent',
+                                background: isActive(svc.href) ? 'rgba(77,217,229,0.1)' : 'rgba(255,255,255,0.03)',
+                                border: isActive(svc.href) ? '1px solid rgba(77,217,229,0.25)' : '1px solid transparent',
                                 transition: 'all 0.15s ease',
                               }}
                               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.1)'; }}
-                              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = isActive(svc.href) ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.03)'; (e.currentTarget as HTMLElement).style.borderColor = isActive(svc.href) ? 'rgba(16,185,129,0.2)' : 'transparent'; }}
+                              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = isActive(svc.href) ? 'rgba(77,217,229,0.1)' : 'rgba(255,255,255,0.03)'; (e.currentTarget as HTMLElement).style.borderColor = isActive(svc.href) ? 'rgba(77,217,229,0.25)' : 'transparent'; }}
                             >
                               <div style={{
                                 width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
-                                background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.2)',
+                                background: 'rgba(67,97,238,0.16)', border: '1px solid rgba(77,217,229,0.25)',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                               }}>
-                                <Icon size={18} color="#10B981" />
+                                <Icon size={18} color="#4DD9E5" />
                               </div>
                               <div>
                                 <div style={{ color: '#ffffff', fontWeight: 600, fontSize: '14px', marginBottom: '2px' }}>{svc.label}</div>
@@ -274,9 +274,9 @@ export function Navbar() {
                         width: '220px', flexShrink: 0,
                         borderLeft: '1px solid rgba(255,255,255,0.08)',
                         padding: '20px 20px',
-                        background: 'rgba(16,185,129,0.03)',
+                        background: 'rgba(67,97,238,0.05)',
                       }}>
-                        <div style={{ color: '#10B981', fontWeight: 700, fontSize: '13px', marginBottom: '4px' }}>Engagement Mode</div>
+                        <div style={{ color: '#FFB347', fontWeight: 700, fontSize: '13px', marginBottom: '4px' }}>Engagement Mode</div>
                         <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '12px', marginBottom: '16px' }}>Your success is our code</div>
                         {[
                           { label: 'Project Based', desc: 'Fixed scope & budget' },
@@ -346,8 +346,8 @@ export function Navbar() {
                           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)'; (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
                           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.82)'; }}
                         >
-                          <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                            <Icon size={15} color="#10B981" />
+                          <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(67,97,238,0.14)', border: '1px solid rgba(77,217,229,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <Icon size={15} color="#4DD9E5" />
                           </div>
                           <div>
                             <div style={{ fontWeight: 600, fontSize: '14px', color: '#ffffff' }}>{item.label}</div>
@@ -364,11 +364,11 @@ export function Navbar() {
             {/* Case Studies */}
             <Link href="/case-studies" style={{
               padding: '8px 14px', textDecoration: 'none',
-              color: isActive('/case-studies') ? '#10B981' : '#ffffff',
+              color: isActive('/case-studies') ? '#4DD9E5' : '#ffffff',
               fontWeight: isActive('/case-studies') ? 600 : 500, fontSize: '15px',
               transition: 'color 0.2s ease', borderRadius: '8px',
             }}
-              onMouseEnter={e => { if (!isActive('/case-studies')) (e.currentTarget as HTMLElement).style.color = '#10B981'; }}
+              onMouseEnter={e => { if (!isActive('/case-studies')) (e.currentTarget as HTMLElement).style.color = '#4DD9E5'; }}
               onMouseLeave={e => { if (!isActive('/case-studies')) (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
             >
               Case Studies
@@ -412,21 +412,21 @@ export function Navbar() {
           maxHeight: '80vh', overflowY: 'auto',
         }}>
           {/* Home */}
-          <Link href="/" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/') ? '#10B981' : '#ffffff', textDecoration: 'none', fontWeight: isActive('/') ? 700 : 500, fontSize: '15px', marginBottom: '2px' }}>Home</Link>
-          <Link href="/about" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/about') ? '#10B981' : '#ffffff', textDecoration: 'none', fontWeight: isActive('/about') ? 700 : 500, fontSize: '15px', marginBottom: '2px' }}>Company</Link>
+          <Link href="/" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/') ? '#4DD9E5' : '#ffffff', textDecoration: 'none', fontWeight: isActive('/') ? 700 : 500, fontSize: '15px', marginBottom: '2px' }}>Home</Link>
+          <Link href="/about" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/about') ? '#4DD9E5' : '#ffffff', textDecoration: 'none', fontWeight: isActive('/about') ? 700 : 500, fontSize: '15px', marginBottom: '2px' }}>Company</Link>
 
           {/* Services mobile */}
-          <div style={{ padding: '12px 14px', color: '#10B981', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Services</div>
+          <div style={{ padding: '12px 14px', color: '#4DD9E5', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Services</div>
           <div style={{ paddingLeft: '14px', marginBottom: '6px' }}>
             {solutionsCategories.flatMap(c => c.services).map(svc => (
-              <Link key={svc.href} href={svc.href} style={{ display: 'block', padding: '9px 14px', color: isActive(svc.href) ? '#10B981' : 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '14px', borderRadius: '8px', marginBottom: '2px' }}>
+              <Link key={svc.href} href={svc.href} style={{ display: 'block', padding: '9px 14px', color: isActive(svc.href) ? '#4DD9E5' : 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '14px', borderRadius: '8px', marginBottom: '2px' }}>
                 {svc.label}
               </Link>
             ))}
           </div>
 
           {/* Resources mobile */}
-          <div style={{ padding: '12px 14px', color: '#10B981', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Resources</div>
+          <div style={{ padding: '12px 14px', color: '#4DD9E5', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Resources</div>
           <div style={{ paddingLeft: '14px', marginBottom: '6px' }}>
             {resourcesItems.map(item => (
               <Link key={item.href} href={item.href} style={{ display: 'block', padding: '9px 14px', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '14px', borderRadius: '8px', marginBottom: '2px' }}>
@@ -435,7 +435,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <Link href="/case-studies" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/case-studies') ? '#10B981' : '#ffffff', textDecoration: 'none', fontWeight: 500, fontSize: '15px', marginBottom: '2px' }}>Case Studies</Link>
+          <Link href="/case-studies" style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', color: isActive('/case-studies') ? '#4DD9E5' : '#ffffff', textDecoration: 'none', fontWeight: 500, fontSize: '15px', marginBottom: '2px' }}>Case Studies</Link>
 
           <Link href="/contact" style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center',
