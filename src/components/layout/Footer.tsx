@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail, Phone, Facebook, Instagram, Linkedin, Github, ArrowRight, Check } from 'lucide-react';
-import { LogoSVG } from '@/components/ui/LogoSVG';
 
 const quickLinks = [
   { label: 'Web Development', href: '/services/web-development' },
@@ -115,7 +115,16 @@ export function Footer() {
                 marginBottom: '16px',
               }}
             >
-              <LogoSVG size={36} />
+              <div style={{
+                width: '42px', height: '42px', borderRadius: '12px',
+                background: 'rgba(255, 255, 255, 0.92)',
+                border: '1px solid rgba(255, 255, 255, 0.98)',
+                boxShadow: '0 2px 12px rgba(255, 255, 255, 0.16)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                overflow: 'hidden', flexShrink: 0,
+              }}>
+                <Image src="/logo.png" alt="SoftExpertCode" width={30} height={30} style={{ objectFit: 'contain' }} />
+              </div>
               <span style={{ fontWeight: 800, fontSize: '18px', letterSpacing: '-0.3px' }}>
                 <span style={{ color: '#4361EE' }}>Soft</span>
                 <span style={{ color: '#FFB347' }}>Expert</span>

@@ -10,7 +10,7 @@ export function SplashScreen() {
   useEffect(() => {
     const t = setTimeout(() => {
       setShow(false);
-    }, 3200); // 3.2 seconds
+    }, 2500); // 2.5 seconds
     return () => clearTimeout(t);
   }, []);
 
@@ -92,13 +92,13 @@ export function SplashScreen() {
               width: '130px',
               height: '130px',
               borderRadius: '32px',
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(59,91,255,0.3)',
+              background: 'rgba(255, 255, 255, 0.92)',
+              border: '1px solid rgba(255, 255, 255, 0.98)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               overflow: 'hidden',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(59,91,255,0.1)',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.45), 0 0 28px rgba(255,255,255,0.2)',
             }}>
               <Image
                 src="/logo.png"
@@ -128,24 +128,18 @@ export function SplashScreen() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
             style={{ textAlign: 'center', marginBottom: '10px' }}
           >
             <div style={{
               fontSize: '34px',
               fontWeight: 900,
-              color: 'white',
               letterSpacing: '-1.5px',
               lineHeight: 1,
             }}>
-              SOFT
-              <span style={{
-                background: 'linear-gradient(90deg, #3B5BFF, #00D4FF)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}>EXPERT</span>
-              CODE
+              <span style={{ color: '#4361EE' }}>Soft</span>
+              <span style={{ color: '#FFB347' }}>Expert</span>
+              <span style={{ color: '#4DD9E5' }}>Code</span>
             </div>
           </motion.div>
 
@@ -153,30 +147,30 @@ export function SplashScreen() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.5 }}
+            transition={{ delay: 0.65, duration: 0.45 }}
             style={{ textAlign: 'center', marginBottom: '44px' }}
           >
             <div style={{
               fontSize: '17px',
-              color: 'rgba(255,255,255,0.55)',
+              color: '#4DD9E5',
               letterSpacing: '4px',
               textTransform: 'uppercase',
-              fontWeight: 500,
+              fontWeight: 600,
             }}>
               Welcome
             </div>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.2, duration: 0.5 }}
+              transition={{ delay: 0.85, duration: 0.4 }}
               style={{
                 fontSize: '12px',
-                color: 'rgba(255,255,255,0.25)',
+                color: 'rgba(255,255,255,0.55)',
                 marginTop: '6px',
                 letterSpacing: '1.5px',
               }}
             >
-              Pakistan's Premier Software House
+              Pakistan&apos;s Premier Software House
             </motion.div>
           </motion.div>
 
@@ -184,7 +178,7 @@ export function SplashScreen() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
+            transition={{ delay: 0.4 }}
             style={{
               width: '180px',
               height: '3px',
@@ -196,10 +190,10 @@ export function SplashScreen() {
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
-              transition={{ duration: 2.8, ease: 'linear', delay: 0.4 }}
+              transition={{ duration: 2.1, ease: 'linear', delay: 0.2 }}
               style={{
                 height: '100%',
-                background: 'linear-gradient(90deg, #3B5BFF, #00D4FF, #FFB347)',
+                background: 'linear-gradient(90deg, #4361EE, #FFB347, #4DD9E5)',
                 borderRadius: '3px',
               }}
             />
