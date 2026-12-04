@@ -1171,15 +1171,6 @@ export default function HomeClient() {
           <div className="mastery-controls">
             <button
               type="button"
-              onClick={() => setIsCarouselPaused((p) => !p)}
-              aria-label={isCarouselPaused ? 'Play carousel' : 'Pause carousel'}
-              className="mastery-ctrl-btn mastery-pause-btn"
-              title={isCarouselPaused ? 'Play' : 'Pause'}
-            >
-              {isCarouselPaused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
-            <button
-              type="button"
               onClick={() => scrollMastery(-1)}
               aria-label="Previous projects"
               className="mastery-ctrl-btn"

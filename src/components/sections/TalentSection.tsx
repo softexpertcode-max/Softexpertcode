@@ -62,7 +62,6 @@ const CARDS_PER_PAGE = 4;
 
 export function TalentSection() {
   const [startIndex, setStartIndex] = useState(0);
-  const [pageTick, setPageTick] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [submitting, setSubmitting] = useState(false);
@@ -87,12 +86,10 @@ export function TalentSection() {
 
   const handlePrev = () => {
     setStartIndex((prev) => (prev - 1 + talentRoles.length) % talentRoles.length);
-    setPageTick((t) => t + 1);
   };
 
   const handleNext = () => {
     setStartIndex((prev) => (prev + 1) % talentRoles.length);
-    setPageTick((t) => t + 1);
   };
 
   const openModalWithRole = (roleTitle: string) => {
@@ -118,22 +115,47 @@ export function TalentSection() {
 
   const handleStep1Next = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.email.trim()) {
-      setErrorMsg('Please fill in Name, Phone, and Email.');
+    const cleanName = form.name.trim();
+    const phoneDigits = form.phone.replace(/\D/g, '');
+    const cleanEmail = form.email.trim();
+
+    if (!/^[A-Za-z\s.'-]{2,60}$/.test(cleanName)) {
+      setErrorMsg('Please enter a valid Name (letters only, at least 2 characters).');
       return;
     }
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setErrorMsg('Please enter a valid Phone Number (7 to 15 digits only).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setErrorMsg('Please enter a valid Email address (e.g. name@example.com).');
+      return;
+    }
+
     setErrorMsg('');
     setStep(2);
   };
 
   const handleStep2Next = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.role.trim() || !form.projectType.trim()) {
+      setErrorMsg('Please select a Role and Project Type.');
+      return;
+    }
+    if (form.aboutProject.trim().length < 5) {
+      setErrorMsg('Please write a few words about your project (at least 5 characters).');
+      return;
+    }
     setErrorMsg('');
     setStep(3);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.duration || !form.budget) {
+      setErrorMsg('Please select Project Duration and Budget Range.');
+      return;
+    }
     setSubmitting(true);
     setErrorMsg('');
 
@@ -204,47 +226,40 @@ export function TalentSection() {
             <ArrowLeft size={18} />
           </button>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={pageTick}
-              className="talent-cards-grid"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-            >
-              {visibleRoles.map((item, idx) => (
-                <motion.article
-                  key={`${item.num}-${pageTick}`}
-                  initial={{ opacity: 0, y: 38 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="talent-card"
+          <div className="talent-cards-grid">
+            {visibleRoles.map((item, idx) => (
+              <motion.article
+                key={item.num}
+                layout
+                initial={{ opacity: 0, y: 38 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  layout: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="talent-card"
+              >
+                <div className="talent-card-top">
+                  <span className="talent-bg-num">{item.num}</span>
+                  <h3 className="talent-role-title">{item.title}</h3>
+                </div>
+
+                <p className="talent-role-desc">{item.desc}</p>
+
+                <button
+                  type="button"
+                  onClick={() => openModalWithRole(item.title)}
+                  className="talent-learn-btn"
                 >
-                  <div className="talent-card-top">
-                    <span className="talent-bg-num">{item.num}</span>
-                    <h3 className="talent-role-title">{item.title}</h3>
-                  </div>
-
-                  <p className="talent-role-desc">{item.desc}</p>
-
-                  <button
-                    type="button"
-                    onClick={() => openModalWithRole(item.title)}
-                    className="talent-learn-btn"
-                  >
-                    <span className="talent-learn-line" />
-                    <span>Learn More</span>
-                  </button>
-                </motion.article>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+                  <span className="talent-learn-line" />
+                  <span>Learn More</span>
+                </button>
+              </motion.article>
+            ))}
+          </div>
 
           <button
             type="button"
@@ -345,9 +360,15 @@ export function TalentSection() {
                         <input
                           type="text"
                           required
+                          autoComplete="name"
                           placeholder="Name*"
                           value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              name: e.target.value.replace(/[^A-Za-z\s.'-]/g, ''),
+                            })
+                          }
                           className="hire-input"
                         />
                       </label>
@@ -357,9 +378,16 @@ export function TalentSection() {
                         <input
                           type="tel"
                           required
-                          placeholder="Phone*"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          placeholder="Phone* (digits only)"
                           value={form.phone}
-                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              phone: e.target.value.replace(/[^\d+\-\s()]/g, ''),
+                            })
+                          }
                           className="hire-input"
                         />
                       </label>
@@ -369,9 +397,12 @@ export function TalentSection() {
                         <input
                           type="email"
                           required
+                          autoComplete="email"
                           placeholder="Email*"
                           value={form.email}
-                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          onChange={(e) =>
+                            setForm({ ...form, email: e.target.value.trimStart() })
+                          }
                           className="hire-input"
                         />
                       </label>
@@ -431,6 +462,7 @@ export function TalentSection() {
                         About Project
                         <textarea
                           rows={3}
+                          required
                           placeholder="Tell us about your project..."
                           value={form.aboutProject}
                           onChange={(e) =>
@@ -439,6 +471,8 @@ export function TalentSection() {
                           className="hire-input hire-textarea"
                         />
                       </label>
+
+                      {errorMsg && <p className="hire-error">{errorMsg}</p>}
 
                       <div className="hire-actions-between">
                         <button
@@ -465,6 +499,7 @@ export function TalentSection() {
                         Date
                         <input
                           type="date"
+                          min={new Date().toISOString().split('T')[0]}
                           value={form.startDate}
                           onChange={(e) =>
                             setForm({ ...form, startDate: e.target.value })
@@ -778,6 +813,12 @@ export function TalentSection() {
         .hire-input:focus {
           border-color: #4361EE;
           box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.14);
+        }
+        .hire-input:-webkit-autofill,
+        .hire-input:-webkit-autofill:hover,
+        .hire-input:-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+          -webkit-text-fill-color: #0f172a;
         }
         .hire-textarea {
           resize: vertical;
