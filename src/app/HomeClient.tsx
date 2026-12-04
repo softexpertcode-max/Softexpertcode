@@ -8,6 +8,7 @@ import contentData from '@/data/content.json';
 import { projectCategories } from '@/data/projects';
 import { MasteryIllustration } from '@/components/ui/MasteryIllustrations';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
+import { TalentSection } from '@/components/sections/TalentSection';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties }>> = {
   Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, CheckCircle2,
@@ -1359,6 +1360,9 @@ export default function HomeClient() {
           }
         `}</style>
       </section>
+
+      {/* ═══════════════ FLEXIBLE TALENT CAROUSEL & 3-STEP HIRE MODAL ═══════════════ */}
+      <TalentSection />
 
       {/* ═══════════════ SERVICES ═══════════════ */}
       <section className="section" style={{ background: 'var(--bg)', padding: '100px 0' }}>
