@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Code2, Bot, ShieldCheck, TrendingUp, Share2, Rocket, Star, Users, Briefcase, CheckCircle2, ChevronDown, Lightbulb, Award, GitBranch, Smartphone, Palette, Layers, ShoppingBag, Utensils, Building2, HeartPulse, GraduationCap, Cpu, Pause, Play } from 'lucide-react';
 import contentData from '@/data/content.json';
 import { projectCategories } from '@/data/projects';
+import { MasteryIllustration } from '@/components/ui/MasteryIllustrations';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties }>> = {
@@ -1201,9 +1202,7 @@ export default function HomeClient() {
             onMouseLeave={() => setIsCarouselPaused(false)}
             className="mastery-track"
           >
-            {projectCategories.map((cat, idx) => {
-              const Icon = masteryIconMap[cat.slug] || Code2;
-              return (
+            {projectCategories.map((cat, idx) => (
                 <motion.article
                   key={cat.slug}
                   initial={{ opacity: 0, y: 28 }}
@@ -1215,8 +1214,8 @@ export default function HomeClient() {
                 >
                   <div className="mastery-art-wrap">
                     <div className="mastery-art-glow" />
-                    <div className="mastery-art-badge">
-                      <Icon size={44} strokeWidth={1.6} color="#4DD9E5" />
+                    <div className="mastery-art-scene">
+                      <MasteryIllustration slug={cat.slug} />
                     </div>
                   </div>
                   <h3 className="mastery-card-title">{cat.title}</h3>
@@ -1225,8 +1224,7 @@ export default function HomeClient() {
                     Explore
                   </Link>
                 </motion.article>
-              );
-            })}
+              ))}
           </div>
         </div>
 
@@ -1288,12 +1286,13 @@ export default function HomeClient() {
             display: none;
           }
           .mastery-card {
-            flex: 0 0 290px;
+            flex: 0 0 305px;
+            min-height: 430px;
             scroll-snap-align: start;
-            background: radial-gradient(circle at 50% 25%, rgba(67, 97, 238, 0.2) 0%, rgba(11, 22, 51, 0.92) 70%);
-            border: 1px solid rgba(77, 217, 229, 0.2);
+            background: radial-gradient(circle at 50% 34%, rgba(67, 97, 238, 0.24) 0%, rgba(11, 22, 51, 0.94) 68%);
+            border: 1px solid rgba(77, 217, 229, 0.22);
             border-radius: 16px;
-            padding: 32px 24px 28px;
+            padding: 36px 26px 34px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1302,40 +1301,30 @@ export default function HomeClient() {
           }
           .mastery-card:hover {
             border-color: #4DD9E5;
-            box-shadow: 0 18px 44px rgba(67, 97, 238, 0.26);
+            box-shadow: 0 18px 44px rgba(67, 97, 238, 0.28);
           }
           .mastery-art-wrap {
             position: relative;
-            width: 120px;
-            height: 110px;
+            width: 200px;
+            height: 165px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
           }
           .mastery-art-glow {
             position: absolute;
-            inset: 10px;
+            inset: 12px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(77, 217, 229, 0.25) 0%, rgba(67, 97, 238, 0.1) 60%, transparent 100%);
-            filter: blur(8px);
+            background: radial-gradient(circle, rgba(77, 217, 229, 0.22) 0%, rgba(67, 97, 238, 0.12) 60%, transparent 100%);
+            filter: blur(12px);
           }
-          .mastery-art-badge {
+          .mastery-art-scene {
             position: relative;
-            width: 84px;
-            height: 84px;
-            border-radius: 22px;
-            background: rgba(21, 32, 96, 0.72);
-            border: 1.5px solid rgba(77, 217, 229, 0.45);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
           }
-          .mastery-card:hover .mastery-art-badge {
-            transform: scale(1.08) rotate(-3deg);
-            border-color: #FFB347;
+          .mastery-card:hover .mastery-art-scene {
+            transform: scale(1.06) translateY(-4px);
           }
           .mastery-card-title {
             font-size: 19px;
